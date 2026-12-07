@@ -12,6 +12,8 @@
 
 [文档维护与审验](document-maintenance.md)组织文档定界、维护、检查与同候选审验。
 
+[Git 同步与合入](git-integration.md)组织上游同步、冲突复核和目标分支核验，并附[本地 Git 演练](examples/git-integration/README.md)。
+
 ## 模板与执行文件
 
 - [templates：复用模板](templates/README.md)，由责任 Agent 填写为本次计划，不保存真实进度。

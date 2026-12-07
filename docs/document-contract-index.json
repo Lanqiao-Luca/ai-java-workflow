@@ -1185,6 +1185,9 @@
     "standards/execution-records.md": {
       "mode": "current"
     },
+    "standards/git-integration.md": {
+      "mode": "current"
+    },
     "standards/implementation-baseline.md": {
       "mode": "current"
     },
@@ -1312,10 +1315,16 @@
     "workflows/examples/evidence-coverage/README.md": {
       "mode": "current"
     },
+    "workflows/examples/git-integration/README.md": {
+      "mode": "current"
+    },
     "workflows/examples/local-evidence/README.md": {
       "mode": "current"
     },
     "workflows/examples/sql-query-patterns/README.md": {
+      "mode": "current"
+    },
+    "workflows/git-integration.md": {
       "mode": "current"
     },
     "workflows/java-spring-development.md": {

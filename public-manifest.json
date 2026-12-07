@@ -2317,6 +2317,11 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "standards/git-integration.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "standards/implementation-baseline.md",
       "origin": "newly_written",
       "status": "reviewed_candidate"
@@ -2937,6 +2942,21 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "workflows/examples/git-integration/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/git-integration/result.json",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/git-integration/run.py",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "workflows/examples/local-evidence/README.md",
       "origin": "newly_written",
       "status": "reviewed_candidate"
@@ -2968,6 +2988,11 @@
     },
     {
       "path": "workflows/examples/sql-query-patterns/run.py",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/git-integration.md",
       "origin": "newly_written",
       "status": "reviewed_candidate"
     },

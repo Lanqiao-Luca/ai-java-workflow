@@ -10,6 +10,7 @@ Tools 与 Standards 平级，共同作为 Skill 的基础资源。Standards 定�
 | --- | --- | --- |
 | 统一案例入口 | [命令控制](workflow_entry.py)、[CLI合同](../docs/cli.md) | 五个白名单案例，固定输入检查点、未知不重放；不执行任意命令或拦截Brain身份 |
 | 固定结构基准 | [评估工具](capability_benchmark.py) | 8个作者标注任务、同输入判定、原始计时及脚本还原；不证明工程收益 |
+| Maven Surefire 报告汇总 | [报告汇总工具](surefire_tally.py) | 合计已取得的报告，重跑标记单列，结果为 `PARSED_ONLY` |
 | 本地明确文件取证 | [本地适配器](local_evidence.py) | no-follow、逐文件 SHA、字节预算与集合覆盖；不扫描目录或判读取授权 |
 | 反证报告结构检查 | [挑战工具](conclusion_challenge.py) | 核候选、矩阵、反证状态与敏感性覆盖；不验事实、理由或来源独立性，始终不作语义接受 |
 | 显式页观察覆盖判定 | [覆盖工具](evidence_coverage.py) | 同查询/快照、游标、正控制、sample/complete及停止；不发起来源请求或证明真实权限 |
@@ -21,6 +22,18 @@ Tools 与 Standards 平级，共同作为 Skill 的基础资源。Standards 定�
 | 巡检补证与缺陷收口 | [巡检控制](inspection_loop.py)、[缺陷控制](defect_loop.py) | 具体采集与业务行为依赖显式适配器 |
 | 目标 Graph 的校验、运行与证据门禁 | [定义](goal_graph.py)、[运行器](goal_graph_run.py)、[证据核验](goal_graph_evidence.py) | 节点类型与 handler 必须满足合同，不执行任意输入代码 |
 | 原生派工、研发链与恢复 | [原生适配](native_agents.py)、[执行链](native_flow.py)、[恢复](native_recovery.py) | 需要正常宿主能力和授权，不自动注册全局角色 |
+
+## Maven Surefire 报告汇总
+
+从项目根运行。每个 `--report` 指定一份普通文件中的 Surefire 单 `testsuite` XML 报告，可以重复使用该参数汇总多份报告。
+
+```sh
+python3 -B tools/surefire_tally.py --report path/to/TEST-example.xml
+```
+
+JSON 汇总给出 `tests`、`executed`、`passed`、`skipped`、`failures` 和 `errors`。带重跑标记的用例数和标记数分别列在 `rerun_marked_cases` 与 `rerun_markers`。逐份报告记录 SHA-256 和计数，省略路径、测试名与 XML 内容。
+
+成功解析时退出 0 并标记 `PARSED_ONLY`，报告中的失败和错误照实计入。无效报告或重复指定同一物理文件时退出 2。核对本轮 Maven 命令、候选身份和使用的报告来源后，再据此判断验收。
 
 [执行计划与工具适配 Skill](../skills/task-execution/SKILL.md)供责任 Agent 选择现有接口。工具内部组合其他工具是实现依赖，不新增框架层级；scripts 中的命令行入口是 Tools 的启动适配，也不另成一层。文档调用规则由助手/使用者遵循，现有 CLI 不验证调用者是不是 Brain 或 Agent。
 

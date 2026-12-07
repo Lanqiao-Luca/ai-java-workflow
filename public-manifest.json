@@ -2542,6 +2542,11 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "tests/test_surefire_tally.py",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "tests/test_workflow_entry.py",
       "origin": "newly_written",
       "status": "reviewed_candidate"
@@ -2708,6 +2713,11 @@
     },
     {
       "path": "tools/public_history.py",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "tools/surefire_tally.py",
       "origin": "newly_written",
       "status": "reviewed_candidate"
     },

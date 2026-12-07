@@ -2142,6 +2142,11 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "skills/requirement-clarification/decision-card.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "skills/requirement-clarification/example.md",
       "origin": "newly_written_synthetic_case",
       "status": "reviewed_candidate"

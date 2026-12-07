@@ -24,6 +24,7 @@
 - **原生 Agent 协作**。在 macOS 的 Codex CLI 中，6 个原生子 Agent 完成需求澄清、实现、独立验证、并行审查和交付报告，最终 25 项离线 Spring 测试通过。[原生 Spring 研发案例](examples/native-spring-workflow/README.md)
 
 接手陌生项目时，可由需求负责人使用[项目地图与风险分档方法](standards/project-understanding.md)，记录事实、推断和待确认项，并按影响选择验证深度。
+需要在多个需求方案中选一个时，可用[需求决策卡](skills/requirement-clarification/decision-card.md)记录选择并生成验收项。
 
 ## 框架架构
 

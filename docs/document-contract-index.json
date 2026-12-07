@@ -1064,6 +1064,9 @@
     "skills/requirement-clarification/SKILL.md": {
       "mode": "current"
     },
+    "skills/requirement-clarification/decision-card.md": {
+      "mode": "current"
+    },
     "skills/requirement-clarification/example.md": {
       "mode": "preserved",
       "sha256": "cc8ea113b87c28bc51002b64c62603f39c6628ab7a8d4cd038957442bf74f98f",

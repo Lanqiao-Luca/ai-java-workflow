@@ -28,7 +28,7 @@
 | 方法族 | 公开对应与当前结论 | 仍未完整纳入的部分 |
 | --- | --- | --- |
 | 分层组装 | [分层合同](../standards/layering.md)已有责任、单源与资源区分 | 私人来源中的全部治理与登记协议未逐项迁入；当前用户确认的 Brain 可选择 Graph/Loop/Workflow/Agent、Tools 与 Standards 平级模型优先 |
-| 需求准入与验收 | [需求方法](../standards/requirements.md)已有基本澄清 | [技术方案编制/专业复核](../workflows/technical-design.md)已形成独立公开能力线；决策卡与多种产品输出模式仍未迁入 |
+| 需求准入与验收 | [需求方法](../standards/requirements.md)覆盖基本澄清和[多选一决策卡](../skills/requirement-clarification/decision-card.md) | [技术方案编制/专业复核](../workflows/technical-design.md)已形成独立公开能力线，其他产品输出模式仍待适配 |
 | 最小实现、旧行为与共享规则 | [实现基线](../standards/implementation-baseline.md)、[行为保留](../standards/behavior-preservation.md)、[共享规则](../standards/shared-rules.md)已有覆盖 | [设计到模块](../workflows/design-to-modules.md)现覆盖有效项主责、单仓写集、共享写者、不可拆边界与依赖；结构工具不支持多写者串行补丁协议，新[Spring归档案例](../examples/design-to-spring/README.md)已实际贯通并经分离审查/独立重跑；任意真实工程合流与完整历史治理仍未迁入 |
 | 代码审查与定向复核 | [审查合同](../standards/code-review.md)已有冻结、发现与复核 | 未将所有来源中的报告模板和专业审查变体逐项迁入 |
 | 语义与原则 | [语义核验](../standards/semantic-review.md)、[原则](../standards/principles.md)有基本覆盖 | [重要结论反证线](../workflows/conclusion-challenge.md)现有共同矩阵、主动反证和敏感性方法及本地真实反例；没有自动追问器、真实模型专业接受或全部私有证伪变体迁入声明 |
@@ -60,7 +60,7 @@
 | Git同步与合入 | 当前交付规划、本机专用提交职责 | 新鲜基线、原工作区保护、冲突复核、目标分支验证的可移植能力 | 目的与阶段标题已核，权限适配待审 |
 | 制品到业务验收 | Spring测试、构建/Docker参考 | 制品身份、实际实例、可达入口与业务行为的分层证据链 | 目的与阶段标题已核，专用环境待适配 |
 | 图表达 | README Mermaid架构图 | 统一事实模型、技术/业务视图、术语映射、全图变更传播与一致性 | 目的与质量门标题已核，尚无公开渲染工具 |
-| 决策卡 | 需求已决/未决记录 | 单页选项、依据、代价、待决定问题及确认后的接续 | 目的与模板标题已核，当前未抽象 |
+| 决策卡 | 需求已决/未决记录 | 单页选项、依据、代价、待决定问题及确认后的接续 | 此次盘点仅核目的与模板标题，后续已补[多选一决策卡](../skills/requirement-clarification/decision-card.md) |
 | 持久取证与恢复 | 本地文件适配、固定输入检查点 | 网络/批量来源适配、执行账、重入核状态及跨版本恢复 | 依公开实现核缺口，连接器需单独准入 |
 
 研究写作、会议纪要、完整方法教练、长期记忆与资产治理仍在原有缺口表中，优先级随 Java/Spring 使用场景判断。平台参数、业务实例、私人记录和固定授权分别留在其原范围。

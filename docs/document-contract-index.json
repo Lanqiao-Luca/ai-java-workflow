@@ -1278,6 +1278,9 @@
     "workflows/examples/README.md": {
       "mode": "current"
     },
+    "workflows/examples/bookmark-tags-jar-smoke/README.md": {
+      "mode": "current"
+    },
     "workflows/examples/bookmark-tags.md": {
       "mode": "preserved",
       "sha256": "b3d6125326d0af57e4d817a6dd006795bb559c458d292f87b796f3b252154327",

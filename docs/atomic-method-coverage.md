@@ -36,7 +36,7 @@
 | 风险驱动验证 | [验证](../standards/verification.md)有当前验收和未运行边界 | 专项环境准入、历史问题复用记录及完整后端访问合同未迁入 |
 | SQL 与索引 | [查询审查](../standards/sql-review.md)及[八类访问模式](../standards/sql-query-patterns.md)已有单源方法，原Skill已接入 | [四条SQLite实验](../workflows/examples/sql-query-patterns/README.md)核具体语义和SELECT次数；自动审计器、建议模板、目标数据库计划/性能与部署约束核验仍待适配 |
 | 有界恢复与收敛 | [恢复](../standards/recovery.md)、[Loops](../loops/README.md)及目标图已有公开实现 | 仍以各合同和[现有状态](loop-status.md)为准，不因本盘点补关原来未验项目 |
-| 交付与验收 | [交付规划](../standards/delivery-planning.md)提供依赖、残余和许可边界，并接入[Git 同步与合入方法](../standards/git-integration.md) | [本地 Git 演练](../workflows/examples/git-integration/README.md)覆盖分支同步、冲突复核和合入核验。制品到实际实例和业务行为的核验仍待适配 |
+| 交付与验收 | [交付规划](../standards/delivery-planning.md)接入[Git 同步与合入方法](../standards/git-integration.md)，[验证方法](../standards/verification.md)覆盖制品、实例、接口及业务验收 | [本地 Git 演练](../workflows/examples/git-integration/README.md)和[书签标签 JAR 验收](../workflows/examples/bookmark-tags-jar-smoke/README.md)均在本地运行。生产部署和真实认证仍需环境适配 |
 | 图表达与多受众渲染 | 目前主要是 README 中的 Mermaid 表达 | 统一图事实、双视图模型、术语映射和渲染质量门禁未迁入；元信息盘点不代全文验证 |
 | 研究写作、会议纪要与逐问题答案 | 当前没有专项公开 Skill | 方法有潜在复用价值，尚需独立来源审查和任务适配，不把它们硬套 Java 开发任务 |
 | 方法教练与效果观察 | [能力评估线](../agents/capability-evaluator.md)现有同任务、指标分母、原始观察及结构基准；不是完整教练 | 真实模型/人工返工/工程收益未测，场景教练和原接口仍未迁入；不复制本机状态或启动Hook |
@@ -58,7 +58,7 @@
 | 项目理解与风险分档 | Brain任务路由、需求澄清、诊断 | 已补项目地图、事实/推断/未知及按后果选择验证深度；后续可增加可执行案例 | 已审项目地图与风险评审正文，公开方法独立编写 |
 | 多执行端协作 | Codex原生运行参考、固定案例CLI | 新增CLI/SDK后端的输入冻结、执行交接、隔离和主控验收 | 两个新增入口元信息已核，工具实现待审 |
 | Git同步与合入 | 当时已有交付规划，尚无通用合入方法 | 新鲜基线、原工作区保护、冲突复核、目标分支验证的可移植能力 | 后续已有[流程与本地演练](../workflows/git-integration.md)，实际权限由使用者在当前仓库确认 |
-| 制品到业务验收 | Spring测试、构建/Docker参考 | 制品身份、实际实例、可达入口与业务行为的分层证据链 | 目的与阶段标题已核，专用环境待适配 |
+| 制品到业务验收 | 当时已有 Spring 测试及构建和 Docker 参考 | 制品身份、实际实例、可达入口与业务行为的分层证据链 | 后续已补[本地 Spring Boot JAR 验收](../workflows/examples/bookmark-tags-jar-smoke/README.md)，专用环境另验 |
 | 图表达 | README Mermaid架构图 | 统一事实模型、技术/业务视图、术语映射、全图变更传播与一致性 | 目的与质量门标题已核，尚无公开渲染工具 |
 | 决策卡 | 需求已决/未决记录 | 单页选项、依据、代价、待决定问题及确认后的接续 | 此次盘点仅核目的与模板标题，后续已补[多选一决策卡](../skills/requirement-clarification/decision-card.md) |
 | 持久取证与恢复 | 本地文件适配、固定输入检查点 | 网络/批量来源适配、执行账、重入核状态及跨版本恢复 | 依公开实现核缺口，连接器需单独准入 |

@@ -2792,6 +2792,21 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "workflows/examples/bookmark-tags-jar-smoke/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/bookmark-tags-jar-smoke/result.json",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/bookmark-tags-jar-smoke/run.py",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "workflows/examples/bookmark-tags.md",
       "origin": "newly_written",
       "status": "reviewed_candidate"

@@ -2462,6 +2462,11 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "tests/test_git_change_inventory.py",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "tests/test_goal_graph_definition.py",
       "origin": "newly_written",
       "status": "reviewed_candidate"
@@ -2648,6 +2653,11 @@
     },
     {
       "path": "tools/finding_ledger.py",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "tools/git_change_inventory.py",
       "origin": "newly_written",
       "status": "reviewed_candidate"
     },

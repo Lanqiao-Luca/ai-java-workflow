@@ -2487,6 +2487,11 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "tests/test_java_jar_compare.py",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "tests/test_local_evidence.py",
       "origin": "newly_written",
       "status": "reviewed_candidate"
@@ -2683,6 +2688,11 @@
     },
     {
       "path": "tools/inspection_loop.py",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "tools/java_jar_compare.py",
       "origin": "newly_written",
       "status": "reviewed_candidate"
     },

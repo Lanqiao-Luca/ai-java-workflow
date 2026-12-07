@@ -12,6 +12,7 @@ Tools 与 Standards 平级，共同作为 Skill 的基础资源。Standards 定�
 | 固定结构基准 | [评估工具](capability_benchmark.py) | 8个作者标注任务、同输入判定、原始计时及脚本还原；不证明工程收益 |
 | Maven Surefire 报告汇总 | [报告汇总工具](surefire_tally.py) | 合计已取得的报告，重跑标记单列，结果为 `PARSED_ONLY` |
 | Git 改动清单 | [改动清单工具](git_change_inventory.py) | 按明确基线列本地提交、最终变更及工作区分类 |
+| Java JAR 静态结构比较 | [JAR 比较工具](java_jar_compare.py) | 核普通 JAR 或 Spring Boot 应用类的静态结构差异 |
 | 本地明确文件取证 | [本地适配器](local_evidence.py) | no-follow、逐文件 SHA、字节预算与集合覆盖；不扫描目录或判读取授权 |
 | 反证报告结构检查 | [挑战工具](conclusion_challenge.py) | 核候选、矩阵、反证状态与敏感性覆盖；不验事实、理由或来源独立性，始终不作语义接受 |
 | 显式页观察覆盖判定 | [覆盖工具](evidence_coverage.py) | 同查询/快照、游标、正控制、sample/complete及停止；不发起来源请求或证明真实权限 |
@@ -58,6 +59,27 @@ python3 -B tools/git_change_inventory.py --repo "$checkout" --base "$base_sha"
 重命名按旧路径和新路径分别显示。输出限于路径和提交身份，省略文件改动内容、忽略文件及子模块工作区内的改动。
 
 工具适用于可信工作树和 Git 配置。它设置 `GIT_OPTIONAL_LOCKS=0`、禁用引用替换，并复核读取前后的 `HEAD`。各分类是分次读取，应保持工作区静止以取得可比结果。本地读取无需访问远端。浅克隆、grafts、会重定向 Git 读取位置的环境变量或读取失败均退出 2。
+
+## Java JAR 静态结构比较
+
+从本项目根运行以下命令。`--package` 可选，指定后比较该包和子包。省略时比较支持范围内的所有类。
+
+```sh
+python3 -B tools/java_jar_compare.py --before-jar before.jar --after-jar after.jar --package example.catalog
+```
+
+| JSON 字段 | 含义 |
+| --- | --- |
+| `before_sha256`、`after_sha256` | 两个完整 JAR 的 SHA-256，摘要相同也可以比较 |
+| `before_class_count`、`after_class_count`、`package` | 本次范围内的类数和包过滤条件 |
+| `added_classes`、`removed_classes` | 新增、移除类的全限定名 |
+| `changed_classes` | 共有类的类型标志、父类、接口、字段和方法变化 |
+
+字段和方法按名称及 JVM descriptor 匹配，descriptor 变化表现为移除旧成员和新增成员。泛型 `Signature` 属性和 JVM 标志分别报告。
+
+使用 Python 标准库直接读取 ZIP 和 class，文件在内存中解析，无须解包或启动 Java。普通 JAR 的应用类从根目录读取，Spring Boot JAR 的应用类从 `BOOT-INF/classes/` 读取，跳过嵌套库。包过滤前检查所选应用类目录。其相对路径 `META-INF/versions/` 下若有按 Java 版本放置的类，则退出 2。
+
+若指定的包在两侧均无匹配、输入无效或解析失败，则退出 2。比较完成退出 0，是否有差异以 JSON 内容为准。方法实现和运行行为由实际测试验证。
 
 [执行计划与工具适配 Skill](../skills/task-execution/SKILL.md)供责任 Agent 选择现有接口。工具内部组合其他工具是实现依赖，不新增框架层级；scripts 中的命令行入口是 Tools 的启动适配，也不另成一层。文档调用规则由助手/使用者遵循，现有 CLI 不验证调用者是不是 Brain 或 Agent。
 

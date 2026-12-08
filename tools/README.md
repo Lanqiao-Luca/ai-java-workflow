@@ -19,6 +19,7 @@ Tools 与 Standards 平级，共同作为 Skill 的基础资源。Standards 定�
 | 显式页观察覆盖判定 | [覆盖工具](evidence_coverage.py) | 同查询/快照、游标、正控制、sample/complete及停止；不发起来源请求或证明真实权限 |
 | 模块规划结构检查 | [模块计划工具](module_plan.py) | 对独立交入的设计合同核覆盖、写集、一致性边界和无环依赖；不确认设计正确、真实基线或实施授权 |
 | 文档声明与档案字节检查 | [文档合同检查](document_contracts.py) | 只检查声明位置、覆盖清单与历史字节，不判定目的语义或授权 |
+| Mermaid 结构预检 | [Mermaid 预检工具](mermaid_preflight.py) | 检查指定 Markdown 中常见图块的部分结构，实际渲染另验 |
 | 历史公开来源定位 | [历史来源工具](public_history.py) | 仅供旧回执核原公开版本；当前运行仍读取当前定义 |
 | 工作区、沙箱、命令型并发与构建 | [执行工具](execution/README.md) | 按平台、工具与隔离模式分别准入，不支持任意工程 |
 | Loop 决策与发现账本 | [判定](loop_policy.py)、[发现账本](finding_ledger.py) | 纯判定不自动执行模型或外部操作 |
@@ -117,6 +118,27 @@ python3 -B tools/java_release_check.py --javac "$javac" --release 17 --source "$
 | 2 | 输入或执行错误 |
 
 标准错误流中的原生编译器诊断可能包含源码片段，适合在本机查看。公开分享前核对诊断内容。
+
+## Mermaid 结构预检
+
+从本项目根指定一份 UTF-8 Markdown 文件。工具只读取该文件，不调用渲染器或网络。
+
+```sh
+python3 -B tools/mermaid_preflight.py README.md
+python3 -B tools/mermaid_preflight.py README.md --strict
+```
+
+支持常见顶层反引号与波浪线 Mermaid 围栏，跳过普通代码块和 HTML 注释。`flowchart` 与 `graph` 检查引号、管道标签和括号配对。`sequenceDiagram` 检查常见命名块与 `end` 配对。空图块、未闭合的围栏或注释、其他图类型以及未发现图都会产生警告。
+
+JSON 包含整体 `status`、原文 SHA-256 `sha256`、图块 `diagrams` 和发现 `findings`。图块与发现携带原 Markdown 行号。
+
+| 退出码 | 含义 |
+| --- | --- |
+| 0 | `PASS`，检查范围内未发现问题 |
+| 1 | `FAIL`，存在错误。开启 `--strict` 时，仅有警告也使整体失败 |
+| 2 | `WARNING`，有警告且没有错误。输入错误同样退出 2，并在标准错误流报告 |
+
+该命令覆盖静态结构的一个子集。需要确认发布页面的语法支持和显示效果时，用目标平台的渲染结果验收。
 
 [执行计划与工具适配 Skill](../skills/task-execution/SKILL.md)供责任 Agent 选择现有接口。工具内部组合其他工具是实现依赖，不新增框架层级；scripts 中的命令行入口是 Tools 的启动适配，也不另成一层。文档调用规则由助手/使用者遵循，现有 CLI 不验证调用者是不是 Brain 或 Agent。
 

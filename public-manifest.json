@@ -2517,6 +2517,11 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "tests/test_mermaid_preflight.py",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "tests/test_module_plan.py",
       "origin": "newly_written",
       "status": "reviewed_candidate"
@@ -2718,6 +2723,11 @@
     },
     {
       "path": "tools/loop_policy.py",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "tools/mermaid_preflight.py",
       "origin": "newly_written",
       "status": "reviewed_candidate"
     },

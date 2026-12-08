@@ -13,6 +13,7 @@ Tools 与 Standards 平级，共同作为 Skill 的基础资源。Standards 定�
 | Maven Surefire 报告汇总 | [报告汇总工具](surefire_tally.py) | 合计已取得的报告，重跑标记单列，结果为 `PARSED_ONLY` |
 | Git 改动清单 | [改动清单工具](git_change_inventory.py) | 按明确基线列本地提交、最终变更及工作区分类 |
 | Java JAR 静态结构比较 | [JAR 比较工具](java_jar_compare.py) | 核普通 JAR 或 Spring Boot 应用类的静态结构差异 |
+| Java 目标 JDK 检查 | [目标版本编译工具](java_release_check.py) | 用 `javac --release` 检查显式、可自包含编译的源码 |
 | 本地明确文件取证 | [本地适配器](local_evidence.py) | no-follow、逐文件 SHA、字节预算与集合覆盖；不扫描目录或判读取授权 |
 | 反证报告结构检查 | [挑战工具](conclusion_challenge.py) | 核候选、矩阵、反证状态与敏感性覆盖；不验事实、理由或来源独立性，始终不作语义接受 |
 | 显式页观察覆盖判定 | [覆盖工具](evidence_coverage.py) | 同查询/快照、游标、正控制、sample/complete及停止；不发起来源请求或证明真实权限 |
@@ -80,6 +81,42 @@ python3 -B tools/java_jar_compare.py --before-jar before.jar --after-jar after.j
 使用 Python 标准库直接读取 ZIP 和 class，文件在内存中解析，无须解包或启动 Java。普通 JAR 的应用类从根目录读取，Spring Boot JAR 的应用类从 `BOOT-INF/classes/` 读取，跳过嵌套库。包过滤前检查所选应用类目录。其相对路径 `META-INF/versions/` 下若有按 Java 版本放置的类，则退出 2。
 
 若指定的包在两侧均无匹配、输入无效或解析失败，则退出 2。比较完成退出 0，是否有差异以 JSON 内容为准。方法实现和运行行为由实际测试验证。
+
+## Java 目标 JDK 检查
+
+需要可信的 JDK 9+，并确认其 `javac` 支持要检查的目标版本。用绝对路径指定编译器，每个 `--source` 指定一个获准读取的普通 Java 源文件。可重复传入 `--source`，将所列文件一起编译。
+
+将以下示例保存为 `Example.java`。
+
+```java
+import java.util.List;
+import java.util.stream.Stream;
+
+final class Example {
+    static List<Integer> values() {
+        return Stream.of(1).toList();
+    }
+}
+```
+
+从本项目根运行以下命令，替换编译器和源码路径。使用同时支持这两个目标的编译器时，示例的 Java 11 检查为 `REJECTED`，Java 17 检查为 `COMPILED`。
+
+```sh
+javac=/absolute/path/to/javac
+source=path/to/Example.java
+python3 -B tools/java_release_check.py --javac "$javac" --release 11 --source "$source"
+python3 -B tools/java_release_check.py --javac "$javac" --release 17 --source "$source"
+```
+
+工具在临时目录使用 `javac --release` 编译，传入 `-proc:none` 及空的 classpath 和 sourcepath，并清除环境中的 Java 与 javac 选项。源码需只依赖目标版本的 JDK 和此次列出的其他源码。生成的类留在临时目录，项目构建、第三方依赖和实际运行另行验证。
+
+| 退出码 | 含义 |
+| --- | --- |
+| 0 | JSON 状态为 `COMPILED`，编译通过 |
+| 1 | JSON 状态为 `REJECTED`，编译器拒绝 |
+| 2 | 输入或执行错误 |
+
+标准错误流中的原生编译器诊断可能包含源码片段，适合在本机查看。公开分享前核对诊断内容。
 
 [执行计划与工具适配 Skill](../skills/task-execution/SKILL.md)供责任 Agent 选择现有接口。工具内部组合其他工具是实现依赖，不新增框架层级；scripts 中的命令行入口是 Tools 的启动适配，也不另成一层。文档调用规则由助手/使用者遵循，现有 CLI 不验证调用者是不是 Brain 或 Agent。
 

@@ -5,6 +5,7 @@
 # Workflow 执行文件与案例
 
 - [SQL访问模式](sql-query-patterns/README.md)通过四条内存实验核批量聚合、父项分页、日期边界和唯一约束状态。
+- [SQLite 查询计划对照](sql-execution-plan/README.md)实际比较日期函数与半开区间。核对有无索引时的返回 ID 和执行计划。
 
 本目录收录已填执行文件；[模板](../templates/README.md)保持空白。每个实例说明是实际执行、历史证据还是文档推演，不把填表当完成。
 

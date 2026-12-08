@@ -2552,6 +2552,11 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "tests/test_sql_execution_plan.py",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "tests/test_sql_query_patterns.py",
       "origin": "newly_written",
       "status": "reviewed_candidate"
@@ -3033,6 +3038,16 @@
     },
     {
       "path": "workflows/examples/local-evidence/scope.json",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/sql-execution-plan/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/sql-execution-plan/run.py",
       "origin": "newly_written",
       "status": "reviewed_candidate"
     },

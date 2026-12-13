@@ -2577,6 +2577,11 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "tests/test_versioned_state_transition.py",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "tests/test_workflow_entry.py",
       "origin": "newly_written",
       "status": "reviewed_candidate"
@@ -3083,6 +3088,16 @@
     },
     {
       "path": "workflows/examples/sql-query-patterns/run.py",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/versioned-state-transition/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/versioned-state-transition/run.py",
       "origin": "newly_written",
       "status": "reviewed_candidate"
     },

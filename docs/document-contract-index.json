@@ -1333,6 +1333,9 @@
     "workflows/examples/sql-query-patterns/README.md": {
       "mode": "current"
     },
+    "workflows/examples/versioned-state-transition/README.md": {
+      "mode": "current"
+    },
     "workflows/git-integration.md": {
       "mode": "current"
     },

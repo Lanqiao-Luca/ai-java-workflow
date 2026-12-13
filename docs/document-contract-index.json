@@ -1300,6 +1300,9 @@
     "workflows/examples/conclusion-challenge/requirements.md": {
       "mode": "current"
     },
+    "workflows/examples/config-effective/README.md": {
+      "mode": "current"
+    },
     "workflows/examples/design-to-modules/README.md": {
       "mode": "current"
     },

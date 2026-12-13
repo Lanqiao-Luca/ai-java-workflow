@@ -2432,6 +2432,11 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "tests/test_config_effective.py",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "tests/test_design_spring.py",
       "origin": "newly_written",
       "status": "reviewed_candidate"
@@ -2948,6 +2953,16 @@
     },
     {
       "path": "workflows/examples/conclusion-challenge/run.py",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/config-effective/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/config-effective/run.py",
       "origin": "newly_written",
       "status": "reviewed_candidate"
     },

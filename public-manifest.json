@@ -2492,6 +2492,11 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "tests/test_idempotent_retry.py",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "tests/test_java_jar_compare.py",
       "origin": "newly_written",
       "status": "reviewed_candidate"
@@ -3043,6 +3048,16 @@
     },
     {
       "path": "workflows/examples/git-integration/run.py",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/idempotent-retry/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/idempotent-retry/run.py",
       "origin": "newly_written",
       "status": "reviewed_candidate"
     },

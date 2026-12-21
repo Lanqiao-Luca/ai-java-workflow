@@ -2862,6 +2862,16 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "workflows/examples/batch-deadline/BatchDeadline.java",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/batch-deadline/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "workflows/examples/bookmark-tags-jar-smoke/README.md",
       "origin": "newly_written",
       "status": "reviewed_candidate"

@@ -1278,6 +1278,9 @@
     "workflows/examples/README.md": {
       "mode": "current"
     },
+    "workflows/examples/batch-deadline/README.md": {
+      "mode": "current"
+    },
     "workflows/examples/bookmark-tags-jar-smoke/README.md": {
       "mode": "current"
     },

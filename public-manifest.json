@@ -3047,6 +3047,16 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "workflows/examples/exception-boundary/ExceptionBoundary.java",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/exception-boundary/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "workflows/examples/git-integration/README.md",
       "origin": "newly_written",
       "status": "reviewed_candidate"

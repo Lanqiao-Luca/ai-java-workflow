@@ -1324,6 +1324,9 @@
     "workflows/examples/evidence-coverage/README.md": {
       "mode": "current"
     },
+    "workflows/examples/exception-boundary/README.md": {
+      "mode": "current"
+    },
     "workflows/examples/git-integration/README.md": {
       "mode": "current"
     },

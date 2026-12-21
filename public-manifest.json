@@ -2942,6 +2942,16 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "workflows/examples/collection-snapshot/CollectionSnapshot.java",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/collection-snapshot/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "workflows/examples/conclusion-challenge/README.md",
       "origin": "newly_written",
       "status": "reviewed_candidate"

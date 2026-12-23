@@ -4,7 +4,7 @@
 
 # ai-java-workflow
 
-**面向 Java / Spring Boot 业务开发的 AI 研发工作流（AI for Java / AI for Spring）。** 提供从需求、实现、测试到审查与交付的方法、工具和虚构可运行案例；本项目不是 Spring AI 框架实现或教程。
+**面向 Java / Spring Boot 业务开发的 AI 研发框架（Java AI Workflow，AI for Java / AI for Spring）。** 用 Agent、Skill 和可接续的工作流组织需求澄清、编码、测试、审查与交付。仓库提供工程方法、工具和可运行的 Spring Boot 案例，适合把 AI 辅助开发接入已有项目。
 
 **先跑一个案例：**[运行 Spring Boot 批量归档示例](examples/design-to-spring/README.md)（需 JDK 17+ 和 Maven 3）。案例记录中，正确实现通过全部 14 项测试，故意保留缺陷的对照版本触发 3 项预期失败，展示了如何验证非法条目不会造成部分写入。
 

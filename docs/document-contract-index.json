@@ -1336,6 +1336,9 @@
     "workflows/examples/git-integration/README.md": {
       "mode": "current"
     },
+    "workflows/examples/hash-collection-keys/README.md": {
+      "mode": "current"
+    },
     "workflows/examples/idempotent-retry/README.md": {
       "mode": "current"
     },

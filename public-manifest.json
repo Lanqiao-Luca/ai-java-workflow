@@ -3092,6 +3092,16 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "workflows/examples/hash-collection-keys/HashCollectionKeys.java",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/hash-collection-keys/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "workflows/examples/idempotent-retry/README.md",
       "origin": "newly_written",
       "status": "reviewed_candidate"

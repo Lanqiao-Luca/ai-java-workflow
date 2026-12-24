@@ -1297,6 +1297,9 @@
     "workflows/examples/cli/README.md": {
       "mode": "current"
     },
+    "workflows/examples/clock-boundary/README.md": {
+      "mode": "current"
+    },
     "workflows/examples/collection-snapshot/README.md": {
       "mode": "current"
     },

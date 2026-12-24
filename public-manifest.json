@@ -2952,6 +2952,16 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "workflows/examples/clock-boundary/ClockBoundary.java",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/clock-boundary/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "workflows/examples/collection-snapshot/CollectionSnapshot.java",
       "origin": "newly_written",
       "status": "reviewed_candidate"

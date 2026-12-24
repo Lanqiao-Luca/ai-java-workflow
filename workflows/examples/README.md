@@ -18,6 +18,7 @@
 - [集合快照与防御性复制](collection-snapshot/README.md)用 Java 验证视图、浅层复制和元素快照的差异。
 - [异常传播与日志责任](exception-boundary/README.md)用 Java 验证缺席与失败的区别、原始异常链和单次诊断事件。
 - [批量并发的总超时与逐项结果](batch-deadline/README.md)用 Java 同时观察按条目返回的成功、失败和取消。
+- [固定时钟的到期边界](clock-boundary/README.md)用 Java 验证到期前、恰好到期、到期后和不同时区的日期。
 - [重要结论反证案例](conclusion-challenge/README.md)：真实运行本地虚构缓存反例，矩阵与敏感性为作者分析，没有独立专业审验。
 - [页观察覆盖控制案例](evidence-coverage/README.md)：八类真实离线判定，明确零命中、局部与未知，不做来源请求。
 - [设计到模块贯通案例](design-to-modules/README.md)：设计发现/修订为文档推演，模块正例与四类拒绝为实际离线程序执行。

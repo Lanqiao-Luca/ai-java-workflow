@@ -3137,6 +3137,16 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "workflows/examples/resource-closing/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/resource-closing/ResourceClosing.java",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "workflows/examples/sql-execution-plan/README.md",
       "origin": "newly_written",
       "status": "reviewed_candidate"

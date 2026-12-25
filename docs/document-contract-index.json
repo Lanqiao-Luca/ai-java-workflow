@@ -1345,6 +1345,9 @@
     "workflows/examples/local-evidence/README.md": {
       "mode": "current"
     },
+    "workflows/examples/resource-closing/README.md": {
+      "mode": "current"
+    },
     "workflows/examples/sql-execution-plan/README.md": {
       "mode": "current"
     },

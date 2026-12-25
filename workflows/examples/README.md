@@ -21,6 +21,7 @@
 - [固定时钟的到期边界](clock-boundary/README.md)用 Java 验证到期前、恰好到期、到期后和不同时区的日期。
 - [哈希集合的相等性与稳定键](hash-collection-keys/README.md)用 Java 验证等价键查找、去重和哈希碰撞。
 - [资源关闭顺序与异常保留](resource-closing/README.md)用 Java 验证逆序关闭、部分初始化失败和被抑制的关闭异常。
+- [遍历列表时删除当前元素](iterator-removal/README.md)用 Java 验证相邻项删除、迭代器调用顺序和不可修改列表的行为。
 - [重要结论反证案例](conclusion-challenge/README.md)：真实运行本地虚构缓存反例，矩阵与敏感性为作者分析，没有独立专业审验。
 - [页观察覆盖控制案例](evidence-coverage/README.md)：八类真实离线判定，明确零命中、局部与未知，不做来源请求。
 - [设计到模块贯通案例](design-to-modules/README.md)：设计发现/修订为文档推演，模块正例与四类拒绝为实际离线程序执行。

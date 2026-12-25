@@ -1342,6 +1342,9 @@
     "workflows/examples/idempotent-retry/README.md": {
       "mode": "current"
     },
+    "workflows/examples/iterator-removal/README.md": {
+      "mode": "current"
+    },
     "workflows/examples/local-evidence/README.md": {
       "mode": "current"
     },

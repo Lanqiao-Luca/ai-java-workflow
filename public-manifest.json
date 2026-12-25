@@ -3112,6 +3112,16 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "workflows/examples/iterator-removal/IteratorRemoval.java",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/iterator-removal/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "workflows/examples/local-evidence/README.md",
       "origin": "newly_written",
       "status": "reviewed_candidate"

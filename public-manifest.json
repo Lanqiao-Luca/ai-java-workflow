@@ -2862,6 +2862,16 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "workflows/examples/array-list-view/ArrayListView.java",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/array-list-view/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "workflows/examples/batch-deadline/BatchDeadline.java",
       "origin": "newly_written",
       "status": "reviewed_candidate"

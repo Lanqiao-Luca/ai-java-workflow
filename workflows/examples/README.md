@@ -15,6 +15,7 @@
 - [配置发布与实例有效值](config-effective/README.md)用本地模型演练已接收、已采用和实际有效值的区别。
 - [版本化状态流转](versioned-state-transition/README.md)用 SQLite 验证同名状态重入时的版本校验与终态保护。
 - [幂等重试与事务回滚](idempotent-retry/README.md)用本地 SQLite 对照提交后响应丢失与事务回滚，核对同一请求键用于不同内容时的拒绝结果。
+- [数组转换为列表](array-list-view/README.md)用 Java 验证固定大小视图、可增删副本和基本类型数组的逐项装箱。
 - [集合快照与防御性复制](collection-snapshot/README.md)用 Java 验证视图、浅层复制和元素快照的差异。
 - [异常传播与日志责任](exception-boundary/README.md)用 Java 验证缺席与失败的区别、原始异常链和单次诊断事件。
 - [批量并发的总超时与逐项结果](batch-deadline/README.md)用 Java 同时观察按条目返回的成功、失败和取消。

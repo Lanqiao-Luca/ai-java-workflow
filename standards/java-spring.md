@@ -30,6 +30,12 @@ atom_domain: Java/Spring 实现检查
 
 两种复制都保留对元素的引用。元素可变且快照要冻结其内容时，逐个转换成不可变值或按契约深拷贝。验证时分别修改原列表、尝试修改返回值，以及在适用时修改原有元素。核已有调用者依赖的顺序、空值和可变性约定。见[集合快照案例](../workflows/examples/collection-snapshot/README.md)。
 
+### 数组转换为列表时保留预期的修改行为
+
+把对象数组传给 `Arrays.asList` 得到固定大小的列表视图。`set` 会改写原数组，直接替换数组元素也会反映到视图。调用方需要增删元素，或者需要独立替换元素时，可用 `new ArrayList<>(Arrays.asList(array))` 复制元素引用到可调整大小的列表。元素本身可变时，按上节核对是否需要复制元素。
+
+`int[]` 等基本类型数组传给 `Arrays.asList` 时，数组整体成为列表的一个元素。若需要逐项装箱，可用 `Arrays.stream(intArray).boxed().collect(Collectors.toList())`。若调用者还需要增删，使用 `Collectors.toCollection(ArrayList::new)` 明确列表类型。见[数组转列表案例](../workflows/examples/array-list-view/README.md)。
+
 ### 异常传播与日志责任
 
 用契约区分预期缺席、可恢复错误和操作失败。只有契约允许的缺席才返回空结果。跨层转换异常时，在能赋予错误稳定含义的边界转换并保留原因为 `cause`。若调用者仍需重试或回滚，应验证转换后的异常类型保留这些行为。

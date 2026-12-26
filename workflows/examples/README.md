@@ -19,6 +19,7 @@
 - [集合快照与防御性复制](collection-snapshot/README.md)用 Java 验证视图、浅层复制和元素快照的差异。
 - [异常传播与日志责任](exception-boundary/README.md)用 Java 验证缺席与失败的区别、原始异常链和单次诊断事件。
 - [批量并发的总超时与逐项结果](batch-deadline/README.md)用 Java 同时观察按条目返回的成功、失败和取消。
+- [阻塞等待的中断传播](thread-interruption/README.md)用 Java 验证直接传播中断，以及转换异常时保留中断标志和原始原因。
 - [固定时钟的到期边界](clock-boundary/README.md)用 Java 验证到期前、恰好到期、到期后和不同时区的日期。
 - [哈希集合的相等性与稳定键](hash-collection-keys/README.md)用 Java 验证等价键查找、去重和哈希碰撞。
 - [资源关闭顺序与异常保留](resource-closing/README.md)用 Java 验证逆序关闭、部分初始化失败和被抑制的关闭异常。

@@ -3187,6 +3187,16 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "workflows/examples/thread-interruption/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/thread-interruption/ThreadInterruption.java",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "workflows/examples/versioned-state-transition/README.md",
       "origin": "newly_written",
       "status": "reviewed_candidate"

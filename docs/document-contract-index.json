@@ -1360,6 +1360,9 @@
     "workflows/examples/sql-query-patterns/README.md": {
       "mode": "current"
     },
+    "workflows/examples/thread-interruption/README.md": {
+      "mode": "current"
+    },
     "workflows/examples/versioned-state-transition/README.md": {
       "mode": "current"
     },

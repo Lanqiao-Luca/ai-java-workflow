@@ -43,6 +43,10 @@ python3 -B -m unittest discover -s tests -p 'test_local_evidence.py' -v
 
 [登记表](../datas/shelf.json)与[示例许可清单](../workflows/examples/local-evidence/scope.json)分开维护。程序核对整个 `spec`，包括文件顺序、摘要、查询与预算。根目录只从 `approved` 取得，传入本机规范绝对路径的 `pathlib.Path` 对象。实际使用时由责任人独立核准读取范围，程序无法认证批准人、机器时钟或真实运行环境。若调用方已确定唯一的公开清单，可继续用原入口。
 
+## 命中后能回答什么
+
+问“lab 的清单里有没有 ALPHA”，可以引用本次快照的 [source.txt](../workflows/examples/local-evidence/fixtures/source.txt) 第 2 行。若追问“ALPHA 是否生成了 BETA，哪个先出现”，[诊断者](../agents/diagnostician.md)还要考虑两条记录各自独立的可能。即使再看 [tail.txt](../workflows/examples/local-evidence/fixtures/tail.txt) 中的 BETA，两份文件也没有连接两端的标识或可比较的事件时间。关联与先后都未知。按[诊断方法](../standards/diagnosis.md)，下一步需要同一范围内的关联记录和事件顺序依据，不能用核对时点 150 代替事件时间。
+
 ## 控制上下文
 
 先看绑定、覆盖和命中位置。仅在新证据会改变结论时读取对应原行。有版本变化时复核相应来源。无需把整份注册表、所有实例记录或所有源码都放进对话。示例未实现跨会话缓存，也没有对任何模型承诺固定节省比例。

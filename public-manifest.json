@@ -3142,6 +3142,16 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "workflows/examples/lazy-logging/LazyLogging.java",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/lazy-logging/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "workflows/examples/local-evidence/README.md",
       "origin": "newly_written",
       "status": "reviewed_candidate"

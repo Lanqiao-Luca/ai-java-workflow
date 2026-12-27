@@ -14,6 +14,7 @@ Tools 与 Standards 平级，共同作为 Skill 的基础资源。Standards 定�
 | Git 改动清单 | [改动清单工具](git_change_inventory.py) | 按明确基线列本地提交、最终变更及工作区分类 |
 | Java JAR 静态结构比较 | [JAR 比较工具](java_jar_compare.py) | 核普通 JAR 或 Spring Boot 应用类的静态结构差异 |
 | Java 目标 JDK 检查 | [目标版本编译工具](java_release_check.py) | 用 `javac --release` 检查显式、可自包含编译的源码 |
+| 项目来源绑定 | [本地适配器](local_evidence.py) 的 `collect_bound` | 先核项目、环境、资源、时点与已批准的读取范围，再调用原采集器 |
 | 本地明确文件取证 | [本地适配器](local_evidence.py) | no-follow、逐文件 SHA、字节预算与集合覆盖；不扫描目录或判读取授权 |
 | 反证报告结构检查 | [挑战工具](conclusion_challenge.py) | 核候选、矩阵、反证状态与敏感性覆盖；不验事实、理由或来源独立性，始终不作语义接受 |
 | 显式页观察覆盖判定 | [覆盖工具](evidence_coverage.py) | 同查询/快照、游标、正控制、sample/complete及停止；不发起来源请求或证明真实权限 |

@@ -134,3 +134,51 @@ def collect(root, spec):
         return result()
     finally:
         os.close(root_fd)
+
+
+def collect_bound(records, request, *, approved, at):
+    """Select one current binding before accessing any local evidence.
+
+    Inputs are caller-owned snapshots. Approval is checked separately and must
+    come from the task owner, never from the source registry itself. Timestamps
+    are UTC epoch seconds. A binding window is half-open [start, end).
+    """
+    keys = ('project', 'environment', 'resource')
+
+    def identity(item):
+        need(isinstance(item, dict), 'object required')
+        for key in keys:
+            value = item.get(key)
+            need(type(value) is str and value and value == value.strip(), 'invalid selector')
+        return tuple(item[key] for key in keys)
+
+    target = identity(request)
+    need(set(request) == set(keys), 'request fields')
+    need(type(at) is int and at >= 0, 'invalid observation time')
+    need(isinstance(records, list) and len(records) <= 100, 'bounded registry required')
+    matches = [row for row in records if identity(row) == target]
+    need(matches, 'binding missing')
+    active = []
+    for row in matches:
+        need(set(row) == set(keys) | {'start', 'end', 'spec'}, 'binding fields')
+        start, end = row['start'], row['end']
+        need(type(start) is int and type(end) is int and 0 <= start < end, 'invalid window')
+        if start <= at < end:
+            active.append(row)
+    need(len(active) == 1, 'binding expired, future or ambiguous')
+    row = active[0]
+    spec = row['spec']
+    validate_spec(spec)
+
+    # The authority independently pins the entire allowed spec and physical root.
+    # Registry entries cannot choose a path root, grant permission or change a budget.
+    need(isinstance(approved, dict) and set(approved) == set(keys) | {'root', 'spec'},
+         'approval required')
+    need(identity(approved) == target, 'approval context mismatch')
+    validate_spec(approved['spec'])
+    need(approved['spec'] == spec, 'unapproved source or scope')
+    need(isinstance(approved['root'], Path), 'approved path required')
+    result = collect(approved['root'], approved['spec'])
+    result['binding'] = dict(request, source_id=spec['source_id'], start=row['start'],
+                             end=row['end'], checked_at=at, kind='local_file')
+    return result

@@ -157,6 +157,16 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "datas/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "datas/shelf.json",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "docs/agent-publication-plan.md",
       "origin": "newly_written",
       "status": "reviewed_candidate"
@@ -308,6 +318,11 @@
     },
     {
       "path": "docs/next-capabilities-plan.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "docs/project-evidence.md",
       "origin": "newly_written",
       "status": "reviewed_candidate"
     },

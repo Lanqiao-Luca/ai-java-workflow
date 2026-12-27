@@ -6,7 +6,8 @@ import sys
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from tools.local_evidence import collect
+from tools.local_evidence import collect, collect_bound
+from tools.module_plan import load_json
 CASE = Path(__file__).resolve().parent
 
 
@@ -29,5 +30,21 @@ def run_examples():
     return variants
 
 
+def run_bound_example():
+    """Choose a fictional binding. The fixture is never a live service."""
+    selector = dict(project='shelf', environment='lab', resource='catalog')
+    records = load_json(ROOT / 'datas/shelf.json')
+    approved = dict(project='shelf', environment='lab', resource='catalog',
+                    root=CASE / 'fixtures', spec=load_json(CASE / 'scope.json'))
+    result = collect_bound(records, selector, approved=approved, at=150)
+    if result['coverage']['status'] != 'COMPLETE_MATCH':
+        raise ValueError('unexpected bound example')
+    return dict(binding=result['binding'], outcome=result['coverage']['status'],
+                files=len(result['originals']), hits=result['coverage']['match_ids'])
+
+
 if __name__ == '__main__':
-    print(json.dumps(run_examples(), ensure_ascii=False, indent=2))
+    if sys.argv[1:] not in ([], ['--bound']):
+        raise SystemExit('usage: run.py [--bound]')
+    result = run_bound_example() if sys.argv[1:] else run_examples()
+    print(json.dumps(result, ensure_ascii=False, indent=2))

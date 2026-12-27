@@ -88,6 +88,9 @@
     "brain/routing.md": {
       "mode": "current"
     },
+    "datas/README.md": {
+      "mode": "current"
+    },
     "docs/agent-publication-plan.md": {
       "mode": "preserved",
       "sha256": "9b1b903c84d6cd8491754d3708c02c57e6a7f5d62d8ade9182f329ce4a5efa82",
@@ -224,6 +227,9 @@
       "reason": "既有已发布案例/来源绑定材料，或按原时间与版本保留的计划、报告；原字节保持不改，声明置于档案旁证。"
     },
     "docs/next-capabilities-plan.md": {
+      "mode": "current"
+    },
+    "docs/project-evidence.md": {
       "mode": "current"
     },
     "docs/public-baseline/README.md": {

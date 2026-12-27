@@ -17,4 +17,8 @@ python3 -B -m unittest discover -s tests -p test_local_evidence.py -v
 
 变化返回 STALE，缺文件 UNKNOWN，拒权 DENIED，链接/非普通文件/非文本 REJECTED；均不作为业务零条。全量仅指明确批准文件集合；已知摘要不证明现实来源或权限。根目录父级与宿主受信任，无 Windows 后端、网络连接器或恶意进程完整隔离保证。
 
+## 按环境选择
+
+另跑 `python3 -B workflows/examples/local-evidence/run.py --bound`。程序从[登记表](../../../datas/shelf.json)选择 lab 的 catalog，并与本目录的 [scope.json](scope.json) 核对。示例时点 150 在区间 [100, 200) 内。改为 200 时 lab 已过期，preview 仍然有效，程序也不会切换环境。见[项目资料绑定](../../../docs/project-evidence.md)。无参数仍运行原四种覆盖案例。
+
 返回：[案例目录](../README.md)。

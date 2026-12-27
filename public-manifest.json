@@ -2882,6 +2882,16 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "workflows/examples/blank-string/BlankString.java",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/blank-string/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "workflows/examples/bookmark-tags-jar-smoke/README.md",
       "origin": "newly_written",
       "status": "reviewed_candidate"

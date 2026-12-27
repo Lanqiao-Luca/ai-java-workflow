@@ -36,6 +36,12 @@ atom_domain: Java/Spring 实现检查
 
 `int[]` 等基本类型数组传给 `Arrays.asList` 时，数组整体成为列表的一个元素。若需要逐项装箱，可用 `Arrays.stream(intArray).boxed().collect(Collectors.toList())`。若调用者还需要增删，使用 `Collectors.toCollection(ArrayList::new)` 明确列表类型。见[数组转列表案例](../workflows/examples/array-list-view/README.md)。
 
+### 字符串空白判断
+
+先按接口契约约定怎样处理 `null`、空串和仅含空白的字符串。必填字段若拒绝这三类输入，在调用实例方法前先判空引用。Java 11 起，`String.isBlank()` 按 `Character.isWhitespace` 判断空串和仅含 Java 空白的字符串，返回布尔值并保留原值。
+
+替换已有判断时核对边界行为。`trim().isEmpty()` 对全角空格 U+3000 返回 `false`，而 `isBlank()` 返回 `true`。仅含不换行空格 U+00A0 的字符串调用 `isBlank()` 返回 `false`。业务若也要拒绝这类输入，应明确字符范围并验证。见[空白字符串判断案例](../workflows/examples/blank-string/README.md)。
+
 ### 异常传播与日志责任
 
 用契约区分预期缺席、可恢复错误和操作失败。只有契约允许的缺席才返回空结果。跨层转换异常时，在能赋予错误稳定含义的边界转换并保留原因为 `cause`。若调用者仍需重试或回滚，应验证转换后的异常类型保留这些行为。

@@ -17,6 +17,7 @@
 - [幂等重试与事务回滚](idempotent-retry/README.md)用本地 SQLite 对照提交后响应丢失与事务回滚，核对同一请求键用于不同内容时的拒绝结果。
 - [数组转换为列表](array-list-view/README.md)用 Java 验证固定大小视图、可增删副本和基本类型数组的逐项装箱。
 - [集合快照与防御性复制](collection-snapshot/README.md)用 Java 验证视图、浅层复制和元素快照的差异。
+- [Java 空白字符串的判断](blank-string/README.md)验证必填字段对空引用、空串、全角空格和不换行空格的处理。
 - [异常传播与日志责任](exception-boundary/README.md)用 Java 验证缺席与失败的区别、原始异常链和单次诊断事件。
 - [批量并发的总超时与逐项结果](batch-deadline/README.md)用 Java 同时观察按条目返回的成功、失败和取消。
 - [阻塞等待的中断传播](thread-interruption/README.md)用 Java 验证直接传播中断，以及转换异常时保留中断标志和原始原因。

@@ -28,23 +28,26 @@
 
 ## 框架架构
 
-Brain 负责逐轮路由与接续，**可调取 Agent 及其上的 Workflow、Loop、Graph**。框架的组装关系是：
+### 六层能力怎样组装
 
-**原子规则（Standards）与执行工具（Tools）平级 → Skill → Agent → Workflow → Loop → Graph**
+**Standards / Tools（平级）→ Skill → Agent → Workflow → Loop → Graph**
 
-Standards 提供规则、方法与验收判据，Tools 提供程序、控制器与执行接口；Skill 组合适配两者，Agent 承担决策、执行与结果责任。组装层级与任务调用入口分别表示：
+Skill 组合 Standards 的方法和 Tools 的执行接口。图中的虚线表示 [Datas](datas/README.md) 为 Skill 按需提供项目资料登记，六层能力的组装关系保持不变。
 
 ```mermaid
 flowchart LR
-    P["Standards：规则与验收方法"] --> S[Skill]
-    T["Tools：执行工具与接口"] --> S
+    P[Standards] --> S[Skill]
+    T[Tools] --> S
+    D[Datas] -.->|按需提供资料登记| S
     S --> A[Agent]
     A --> W[Workflow]
     W --> L[Loop]
     L --> G[Graph]
 ```
 
-任务调用时，Brain 从 Graph → Loop → Workflow → Agent 判断哪层适合当前任务，并直接进入选中的合同、模板或已有实例。完整能力架构也在 [Brain 入口](brain/README.md)显示：
+### Brain 怎样选择入口
+
+[Brain](brain/README.md) 按 Graph → Loop → Workflow → Agent 判断本轮需要哪一层，直接进入适用的合同、模板或已有实例。图的下半部分以通用解释和项目取证为例，展示任务交给 Agent 后的两条路径。
 
 ```mermaid
 flowchart TD
@@ -58,23 +61,39 @@ flowchart TD
     W --> A
     A --> S[Skill]
     S --> P[Standards]
-    S --> T[Tools]
+    P -->|通用解释| E[直接说明]
+    P -->|项目取证| D[Datas 定位资料]
+    D -->|唯一匹配| V{独立核对授权}
+    D -->|缺失或冲突| X[停止本次读取]
+    V -->|通过| T[Tools 读取资料]
+    V -->|未通过| X
 ```
 
-**Brain 可以选择 Graph、Loop、Workflow、Agent；Skill、Standards、Tools 由 Agent 使用。** 高层组织下层，不要求每个任务启用所有层。任务协调者协助所选组织实例运行，不是进入组织层的强制前置；阶段 Agent 不反向重启同一总体任务。以上为方法与调用约定，现有 CLI 没有自动读取 Brain 路由或拦截调用者身份。
+任务协调者协助运行已选实例。专项任务可以直接交给 Agent，阶段 Agent 沿用原任务进度。现有 CLI 不会自动读取 Brain 路由或拦截调用者身份。
+
+### 项目事实从哪里查
+
+**Agent → Skill → Standards → Datas → 独立核对授权 → Tools**。通用解释可跳过 Datas。
+
+证据采集者通过 Skill 执行[来源前检（EC01）](standards/evidence-collection.md)。先按项目、环境、资源和核对时点，在 Datas 中定位唯一有效的记录。登记不授予读取许可，还要核对本次单独批准的读取范围。没有有效记录、同时匹配多条或许可不符时，停止本次读取。
+
+在[书架示例](docs/project-evidence.md)中，lab 和 preview 都有名为 `catalog` 的清单。核对时点为 200 时，lab 的登记已过期。即使 preview 的登记仍然有效，也不能用它回答关于 lab 的问题。
+
+### 各组件的职责
 
 | 组成 | 解决什么问题 | 仓库中的例子 |
 | --- | --- | --- |
 | **Brain** | 恢复任务与变化，选择组织层或专项 Agent，核收返回 | [任务路由与接续](brain/README.md) |
 | **原子规则 / Standards** | 一项方法在什么条件下适用，如何操作、验收，何时停止 | [复用与旧行为保留](standards/behavior-preservation.md) |
 | **Tools（与 Standards 平级）** | 哪个实际接口或程序完成执行、控制与证据处理 | [工具目录](tools/README.md) |
+| **Datas** | 项目资料属于哪个环境，在哪段时间有效 | [项目资料登记](datas/README.md) |
 | **Skill** | 怎样组合 Standards 与 Tools，把输入适配为具体产物 | [代码实现 Skill](skills/code-implementation/SKILL.md) |
 | **Agent** | 谁承担任务、选择能力，对结果和交接负责 | [实现者 Agent](agents/implementer.md) |
 | **Workflow** | 一个任务分哪些阶段，各角色如何交接与处理失败 | [Java/Spring 研发 Workflow](workflows/java-spring-development.md) |
 | **Loop** | 怎样组织同一目标的多轮 Workflow，预算是否允许，何时收敛或停止 | [审查整改收敛](loops/review-convergence.md) |
 | **Graph** | 多个 Loop 与 Workflow 怎样依赖、并行、汇合，失败时阻断哪些后续节点 | [目标 Graph](graphs/goal-graph.md) |
 
-一个 Skill 可以组合多项原子方法与执行工具，一个 Agent 可以按任务采用多个 Skill，一个 Workflow 可以组织多个 Agent，Loop 组织同一目标的多轮 Workflow，Graph 再组织多个 Loop 与 Workflow 的依赖和并发。完整层级不要求每次全部启用：无需重复时可直接采用 Workflow，无多目标依赖时无需 Graph。原子方法保持单源，角色和流程引用它，不重复复制正文；原子规则本身不启动 Agent 或上层流程。
+一个 Skill 可组合多项方法和工具，一个 Agent 可按任务采用多个 Skill。原子方法保持单源，角色和流程引用它，原子规则本身不启动 Agent 或上层流程。
 
 例如，在[书签标签替换案例](examples/workflow-bookmark-tags/README.md)中，Workflow 把实现阶段交给实现者，Agent 采用代码实现 Skill，Skill 复用行为保留、最小改动和验证方法，形成候选与证据，再交验证、审查和交付阶段。需要多个 Workflow 并发时才使用 Graph；有具体发现且需要重复时才采用 Loop。
 
@@ -96,13 +115,14 @@ Brain 选择适用组织入口与模板 → 当前协调者/宿主和阶段职�
 
 ## 按完整能力线采用
 
-新增方法按 **Agent → Skill → Standards / Tools** 接入，每条线保留责任、方法、产物和验证；Brain 可选择这些专项 Agent，也可先进入组织它们的 Workflow、Loop 或 Graph：
+按 **Agent → Skill → Standards / Tools** 查看每项能力的责任、方法、产物和验证。涉及项目资料时，还要看 Skill 怎样按规则使用 Datas、核对授权并调用工具。
 
-| 当前阶段 | Agent | Skill | 原子与工具 |
+| 当前阶段 | Agent | Skill | 方法、输入与工具 |
 | --- | --- | --- | --- |
 | 从准入需求编制设计 | [方案作者](agents/design-author.md) | [技术方案](skills/technical-design/SKILL.md) | 输入/来源、实质设计、旧行为保持 |
 | 冻结设计专业复核 | [设计复核者](agents/design-reviewer.md) | [专业复核](skills/technical-design-review/SKILL.md) | 候选绑定、风险反例、发现与定向复核 |
 | 从设计生成模块包 | [模块规划者](agents/module-planner.md) | [实施规划](skills/module-planning/SKILL.md) | 有效需求归属、唯一写者、边界和依赖；离线结构检查 |
+| 核实项目事实 | [证据采集者](agents/evidence-collector.md) | [证据采集](skills/evidence-collection/SKILL.md) | [EC01](standards/evidence-collection.md) 核来源，用 [Datas](datas/README.md) 定位资料，由 [collect_bound](tools/local_evidence.py) 核对独立许可后读取本地文件 |
 
 [技术方案 Workflow](workflows/technical-design.md)和[模块规划 Workflow](workflows/design-to-modules.md)组织阶段交接；[贯通虚构案例](workflows/examples/design-to-modules/README.md)展示发现、修订与模块包。设计/复核部分是作者构造的文档推演，模块工具实际运行正例及拒绝场景；没有新模型、独立审验、Java实现或部署通过声明。
 
@@ -116,7 +136,7 @@ Brain 选择适用组织入口与模板 → 当前协调者/宿主和阶段职�
 
 [八场景离线案例](workflows/examples/evidence-coverage/README.md)实际判断显式页观察。采样命中不宣称完整，无正控制的零命中保未解决；预算或截断保 PARTIAL，拒权与未知不当作零条。工具不发请求、不认证真实来源，不提供生产连接器或自动补证客户端。[本地文件适配案例](workflows/examples/local-evidence/README.md)现可实际读取明确批准的公开文件集合，核原字节身份、路径/预算和覆盖；仍不扫描私人目录或接通生产服务。
 
-项目取证还需要确定资料归属。证据采集者经 Skill 按 EC01 核对[项目资料登记（Datas）](datas/README.md)，再用本次获准的工具读取。登记表为具体任务提供输入，通用说明可以跳过这一步。[项目资料绑定示例](docs/project-evidence.md)演示换机后怎样选中同名资源的正确环境，以及许可或版本冲突时怎样停止读取。
+用[项目资料绑定示例](docs/project-evidence.md)演练换机取证。运行 `python3 -B workflows/examples/local-evidence/run.py --bound`，核对选中的环境、文件数和命中位置。
 
 ## SQL 查询审查
 
@@ -244,6 +264,7 @@ flowchart LR
 | --- | --- |
 | [brain](brain/README.md) | 任务路由、能力地图与接续交接 |
 | [standards](standards/README.md) / [tools](tools/README.md) | 平级的规则方法与执行工具 |
+| [datas](datas/README.md) | 项目资料登记、环境与有效期，见[绑定示例](docs/project-evidence.md) |
 | [skills](skills/README.md) | 组合规则和工具，适配任务输入输出 |
 | [agents](agents/README.md) / [workflows](workflows/README.md) | 角色职责与阶段交接 |
 | [graphs](graphs/README.md) / [loops](loops/README.md) | 依赖并发与有限重复控制 |

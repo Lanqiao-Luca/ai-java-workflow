@@ -8,7 +8,7 @@
 
 组装关系为：**Standards / Tools（平级）→ Skill → Agent → Workflow → Loop → Graph**。Workflow 组织一轮 Agent 阶段；Loop 组织同一目标的多轮 Workflow；Graph 组织多个 Loop/Workflow 的依赖、并发与汇合。
 
-Brain 位于这套能力架构的路由入口，可以按任务直接选择和调取 **Graph、Loop、Workflow 或 Agent**。判断顺序从 Graph → Loop → Workflow → Agent 逐层看是否需要，实际只启用适用层，不要求每次全用。Skill、Standards 和 Tools 由责任 Agent 经 Skill 消费，Brain 不绕过 Agent 执行这些底层能力。
+Brain 按 **Graph → Loop → Workflow → Agent** 判断入口，直接进入适用层。高层把任务交给责任 Agent，由 Agent 通过 Skill 使用规则和工具。Brain 不直接执行底层方法或调用工具。下图以通用解释和项目取证为例，展示两种任务怎样使用已组装的能力。
 
 ```mermaid
 flowchart TD
@@ -22,10 +22,17 @@ flowchart TD
     W --> A
     A --> S[Skill]
     S --> P[Standards]
-    S --> T[Tools]
+    P -->|通用解释| E[直接说明]
+    P -->|项目取证| D[Datas 定位资料]
+    D -->|唯一匹配| V{独立核对授权}
+    D -->|缺失或冲突| X[停止本次读取]
+    V -->|通过| T[Tools 读取资料]
+    V -->|未通过| X
 ```
 
-这里的“调取”指选择并进入相应合同、模板和执行实例，按该层职责组织执行；不表示 Brain 代替 Agent 实现代码、审查成果或执行原子。宿主、当前协调者与阶段 Agent 按实际运行方式承担工作，不因入口选择新建原生进程。
+通用解释可以跳过 Datas。核实项目事实时，按[职责路由](routing.md)交给证据采集者，沿 **Agent → Skill → Standards → Datas → 独立核对授权 → Tools** 取证。[Datas](../datas/README.md) 按项目、环境、资源和核对时点定位唯一有效的资料登记。登记不授予读取许可。没有有效记录、同时匹配多条或授权不符时停止本次读取，见[项目资料绑定示例](../docs/project-evidence.md)。
+
+选择入口意味着进入相应合同、模板或执行实例。宿主、当前协调者与阶段 Agent 按实际运行方式承担工作，入口选择本身不会启动新进程。
 
 ## 每轮怎样使用
 

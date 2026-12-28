@@ -16,6 +16,7 @@
 - [版本化状态流转](versioned-state-transition/README.md)用 SQLite 验证同名状态重入时的版本校验与终态保护。
 - [幂等重试与事务回滚](idempotent-retry/README.md)用本地 SQLite 对照提交后响应丢失与事务回滚，核对同一请求键用于不同内容时的拒绝结果。
 - [数组转换为列表](array-list-view/README.md)用 Java 验证固定大小视图、可增删副本和基本类型数组的逐项装箱。
+- [列表区间视图与副本](sublist-range/README.md)用 Java 验证区间的双向替换、原列表上的区间删除和副本的独立修改。
 - [集合快照与防御性复制](collection-snapshot/README.md)用 Java 验证视图、浅层复制和元素快照的差异。
 - [Java 空白字符串的判断](blank-string/README.md)验证必填字段对空引用、空串、全角空格和不换行空格的处理。
 - [小文本文件的字符集与解码错误](text-file-decoding/README.md)用 Java 验证 UTF-8 文本的原始换行，以及无效字节的拒绝和替换。

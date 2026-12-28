@@ -42,6 +42,12 @@ atom_domain: Java/Spring 实现检查
 
 替换已有判断时核对边界行为。`trim().isEmpty()` 对全角空格 U+3000 返回 `false`，而 `isBlank()` 返回 `true`。仅含不换行空格 U+00A0 的字符串调用 `isBlank()` 返回 `false`。业务若也要拒绝这类输入，应明确字符范围并验证。见[空白字符串判断案例](../workflows/examples/blank-string/README.md)。
 
+### 小文本文件的字符集与解码错误
+
+按文件格式约定选择字符集和坏字节处理策略。Java 11 起，`Files.readString(path)` 固定使用 UTF-8，`Files.readString(path, charset)` 使用指定字符集。两者读入整个文件，保留原始行结束符，遇到所选字符集下格式错误或无法映射的字节序列会抛出 `IOException`。选用前确认文件大小可控。
+
+Java 8 若要保持严格解码，可用 `Files.newBufferedReader(path, charset)` 并处理读取时的 `IOException`，也可用配置为 `CodingErrorAction.REPORT` 的 `CharsetDecoder`。如果契约允许替换坏字节，可以用 `new String(bytes, charset)`，它会将格式错误或无法映射的序列替换为该字符集的默认替换字符串。验收时覆盖非 ASCII 字符、原始换行及一组无效字节，分别验证正常文本与所选错误策略。见[小文本文件解码案例](../workflows/examples/text-file-decoding/README.md)。
+
 ### 异常传播与日志责任
 
 用契约区分预期缺席、可恢复错误和操作失败。只有契约允许的缺席才返回空结果。跨层转换异常时，在能赋予错误稳定含义的边界转换并保留原因为 `cause`。若调用者仍需重试或回滚，应验证转换后的异常类型保留这些行为。

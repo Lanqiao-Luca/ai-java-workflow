@@ -60,6 +60,12 @@ atom_domain: Java/Spring 实现检查
 
 Java 8 若要保持严格解码，可用 `Files.newBufferedReader(path, charset)` 并处理读取时的 `IOException`，也可用配置为 `CodingErrorAction.REPORT` 的 `CharsetDecoder`。如果契约允许替换坏字节，可以用 `new String(bytes, charset)`，它会将格式错误或无法映射的序列替换为该字符集的默认替换字符串。验收时覆盖非 ASCII 字符、原始换行及一组无效字节，分别验证正常文本与所选错误策略。见[小文本文件解码案例](../workflows/examples/text-file-decoding/README.md)。
 
+### Optional 的映射与缺席约定
+
+处理 `Optional<T>` 时，先确认转换函数的返回契约。函数直接返回值时用 `map`，返回 `null` 会得到 `Optional.empty()`。如果输入已有值且转换结果按业务约定必有值，在转换函数内验证结果，按接口约定报告异常，保留异常与正常缺席的区别。
+
+函数已返回 `Optional<U>` 时用 `flatMap`，结果保持单层 `Optional<U>`。允许缺席时，函数返回 `Optional.empty()`。函数错误地返回 `null` 时，`flatMap` 抛出 `NullPointerException`。输入是空的 `Optional` 时，两种方法都会跳过转换函数。核对正常值、允许缺席的结果、空输入和违反返回约定的结果。见 [Optional 映射案例](../workflows/examples/optional-mapping/README.md)。
+
 ### 异常传播与日志责任
 
 用契约区分预期缺席、可恢复错误和操作失败。只有契约允许的缺席才返回空结果。跨层转换异常时，在能赋予错误稳定含义的边界转换并保留原因为 `cause`。若调用者仍需重试或回滚，应验证转换后的异常类型保留这些行为。

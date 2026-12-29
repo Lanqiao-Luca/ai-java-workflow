@@ -3192,6 +3192,16 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "workflows/examples/optional-mapping/OptionalMapping.java",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/optional-mapping/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "workflows/examples/predicate-negation/PredicateNegation.java",
       "origin": "newly_written",
       "status": "reviewed_candidate"

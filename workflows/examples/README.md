@@ -21,6 +21,7 @@
 - [Java 空白字符串的判断](blank-string/README.md)验证必填字段对空引用、空串、全角空格和不换行空格的处理。
 - [筛选条件取反](predicate-negation/README.md)用 Java 核对两种取反写法、空值过滤和结果顺序。
 - [小文本文件的字符集与解码错误](text-file-decoding/README.md)用 Java 验证 UTF-8 文本的原始换行，以及无效字节的拒绝和替换。
+- [Optional 的映射与缺席约定](optional-mapping/README.md)用 Java 核对 `map` 与 `flatMap` 的正常值、缺席及错误返回。
 - [异常传播与日志责任](exception-boundary/README.md)用 Java 验证缺席与失败的区别、原始异常链和单次诊断事件。
 - [按日志级别延迟计算消息](lazy-logging/README.md)用 Java 验证传参、禁用级别下的 `Supplier` 和开启级别后的记录。
 - [批量并发的总超时与逐项结果](batch-deadline/README.md)用 Java 同时观察按条目返回的成功、失败和取消。

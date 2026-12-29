@@ -53,6 +53,11 @@ def parse_report(data):
     cases = suite.findall('testcase')
     if suite.tag != 'testsuite' or suite.find('.//testsuite') is not None or len(cases) != len(suite.findall('.//testcase')):
         raise ValueError('expected one testsuite with direct testcase children')
+    for parent in suite.iter():
+        if parent.tag == 'testcase':
+            continue
+        if any(child.tag in OUTCOMES or child.tag in RERUN_TAGS for child in parent):
+            raise ValueError('outcome and rerun markers must be direct testcase children')
 
     counts = dict.fromkeys(COUNTERS, 0)
     for case in cases:

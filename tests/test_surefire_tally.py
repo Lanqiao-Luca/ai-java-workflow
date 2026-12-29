@@ -55,6 +55,22 @@ class SurefireTallyTest(unittest.TestCase):
         self.assertNotIn('fictional-private', result.stdout)
         self.assertNotIn(str(first), result.stdout)
 
+    def test_misplaced_result_markers_reject_the_entire_batch(self):
+        valid = self.report('TEST-valid.xml', '<testcase/>', tests=1)
+        for body, skipped in (
+            ('<testcase/><error/>', 0),
+            ('<testcase><detail><failure/></detail></testcase>', 0),
+            ('<testcase><skipped><rerunFailure/></skipped></testcase>', 1),
+            ('<testcase/><flakyError/>', 0),
+        ):
+            with self.subTest(body=body):
+                invalid = self.report('TEST-invalid.xml', body, tests=1, skipped=skipped)
+                result = self.tally(valid, invalid)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn('report 2:', result.stderr)
+                self.assertIn('direct testcase', result.stderr)
+                self.assertEqual(result.stdout, '')
+
     def test_empty_report_and_duplicate_file_alias(self):
         empty = self.report('TEST-empty.xml', '', tests=0)
         output = json.loads(self.tally(empty).stdout)

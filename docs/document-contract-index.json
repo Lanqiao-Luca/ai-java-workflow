@@ -1363,6 +1363,9 @@
     "workflows/examples/local-evidence/README.md": {
       "mode": "current"
     },
+    "workflows/examples/predicate-negation/README.md": {
+      "mode": "current"
+    },
     "workflows/examples/resource-closing/README.md": {
       "mode": "current"
     },

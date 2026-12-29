@@ -48,6 +48,12 @@ atom_domain: Java/Spring 实现检查
 
 替换已有判断时核对边界行为。`trim().isEmpty()` 对全角空格 U+3000 返回 `false`，而 `isBlank()` 返回 `true`。仅含不换行空格 U+00A0 的字符串调用 `isBlank()` 返回 `false`。业务若也要拒绝这类输入，应明确字符范围并验证。见[空白字符串判断案例](../workflows/examples/blank-string/README.md)。
 
+### 按目标 JDK 对筛选条件取反
+
+先确认接口要排除哪些值，再核构建配置中的目标 Java 版本。需要保留非空字符串时，Java 11 起可用 `filter(Predicate.not(String::isEmpty))`。面向 Java 8 时，可先定义 `Predicate<String> isEmpty = String::isEmpty`，再用 `filter(isEmpty.negate())`，也可写 `filter(value -> !value.isEmpty())`。
+
+取反只翻转原条件的布尔结果。调用 `String::isEmpty` 前，若接口允许丢弃 `null` 元素，可先执行 `filter(Objects::nonNull)`。若接口要求拒绝含 `null` 的输入，应按约定报告失败。仅包含空格的字符串通过非空筛选，若还要排除空白字符串，按上节选择判断条件。用普通字符串、空串、仅含空格和 `null` 核对筛选结果及顺序。见[筛选条件取反案例](../workflows/examples/predicate-negation/README.md)。
+
 ### 小文本文件的字符集与解码错误
 
 按文件格式约定选择字符集和坏字节处理策略。Java 11 起，`Files.readString(path)` 固定使用 UTF-8，`Files.readString(path, charset)` 使用指定字符集。两者读入整个文件，保留原始行结束符，遇到所选字符集下格式错误或无法映射的字节序列会抛出 `IOException`。选用前确认文件大小可控。

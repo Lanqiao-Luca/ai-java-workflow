@@ -3192,6 +3192,16 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "workflows/examples/predicate-negation/PredicateNegation.java",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/predicate-negation/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "workflows/examples/resource-closing/README.md",
       "origin": "newly_written",
       "status": "reviewed_candidate"

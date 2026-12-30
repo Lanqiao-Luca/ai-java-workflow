@@ -17,7 +17,7 @@ def u2(*values):
     return struct.pack('>' + 'H' * len(values), *values)
 
 
-def class_file(name, fields=(), methods=(), parent='java/lang/Object'):
+def class_file(name, fields=(), methods=(), parent='java/lang/Object', throws=None):
     constants = []
 
     def string(value):
@@ -30,16 +30,22 @@ def class_file(name, fields=(), methods=(), parent='java/lang/Object'):
         constants.append(b'\x07' + u2(name_index))
         return len(constants)
 
-    def members(items, flags):
+    def members(items, flags, exceptions=None):
         result = [u2(len(items))]
         for member_name, descriptor, signature in items:
-            result.append(u2(flags, string(member_name), string(descriptor), int(signature is not None)))
+            attributes = []
             if signature is not None:
-                result.append(u2(string('Signature')) + struct.pack('>I', 2) + u2(string(signature)))
+                attributes.append(('Signature', u2(string(signature))))
+            if exceptions and (member_name, descriptor) in exceptions:
+                names = exceptions[member_name, descriptor]
+                attributes.append(('Exceptions', u2(len(names), *map(class_ref, names))))
+            result.append(u2(flags, string(member_name), string(descriptor), len(attributes)))
+            for kind, data in attributes:
+                result.append(u2(string(kind)) + struct.pack('>I', len(data)) + data)
         return b''.join(result)
 
     descriptor = u2(0x0021, class_ref(name), class_ref(parent), 0)
-    descriptor += members(fields, 0x0001) + members(methods, 0x0101) + u2(0)
+    descriptor += members(fields, 0x0001) + members(methods, 0x0101, throws) + u2(0)
     return bytes.fromhex('cafebabe0000003d') + u2(len(constants) + 1) + b''.join(constants) + descriptor
 
 
@@ -99,6 +105,61 @@ class JavaJarCompareTest(unittest.TestCase):
         self.assertEqual([item['descriptor'] for item in methods['removed']], ['()I'])
         self.assertEqual([item['descriptor'] for item in methods['added']], ['()J'])
         self.assertEqual(methods['changed'], [])
+
+    def test_declared_exceptions_change_only_the_matching_overload(self):
+        name = 'example/catalog/Item'
+        signature = '()Ljava/util/List<Ljava/lang/String;>;'
+        key = ('read', '()Ljava/util/List;')
+        methods = [(*key, signature), ('read', '(I)I', None)]
+        before = self.jar('before.jar', [(f'{name}.class', class_file(name, methods=methods))])
+        data = class_file(name, methods=methods, throws={key: ['java/io/IOException', 'example/InvalidItem']})
+        after = self.jar('after.jar', [(f'BOOT-INF/classes/{name}.class', data)])
+        for left, right, side in ((before, after, 'after'), (after, before, 'before')):
+            with self.subTest(side=side):
+                result = self.compare(left, right)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                classes = json.loads(result.stdout)['changed_classes']
+                self.assertIn('example.catalog.Item', classes)
+                changes = classes['example.catalog.Item']
+                self.assertEqual(changes['methods']['added'], [])
+                self.assertEqual(changes['methods']['removed'], [])
+                change, = changes['methods']['changed']
+                plain = dict(name=key[0], descriptor=key[1], signature=signature, flags=0x0101)
+                expected = {'before': plain, 'after': plain}
+                expected[side] = dict(plain, exceptions=['java.io.IOException', 'example.InvalidItem'])
+                self.assertEqual(change, expected)
+
+    def test_empty_exceptions_table_matches_absent_attribute(self):
+        name = 'example/catalog/Item'
+        methods = [('read', '()I', None)]
+        before = class_file(name, methods=methods)
+        after = class_file(name, methods=methods, throws={('read', '()I'): []})
+        result = self.compare(self.jar('before.jar', [(f'{name}.class', before)]),
+                              self.jar('after.jar', [(f'{name}.class', after)]))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)['changed_classes'], {})
+
+    def test_invalid_exceptions_attribute_is_rejected(self):
+        name = 'example/catalog/Item'
+        entry = f'{name}.class'
+        data = class_file(name, methods=[('read', '()I', None)], throws={('read', '()I'): []})
+        good = self.jar('good.jar', [(entry, data)])
+        # Replace the final method's attribute table, keeping the class attribute count at zero.
+        prefix, name_index = data[:-12], data[-10:-8]
+        for reason, payloads in (
+            ('invalid Exceptions attribute length', [u2(1)]),
+            ('invalid class reference', [u2(1, 0)]),
+            ('invalid Exceptions attribute', [u2(0), u2(0)]),
+            ('invalid Exceptions attribute', [b'']),
+        ):
+            with self.subTest(payloads=payloads):
+                attributes = b''.join(name_index + struct.pack('>I', len(p)) + p for p in payloads)
+                invalid = prefix + u2(len(payloads)) + attributes + u2(0)
+                bad = self.jar('bad.jar', [(entry, invalid)])
+                result = self.compare(good, bad)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(reason, result.stderr)
+                self.assertEqual(result.stdout, '')
 
     def test_identical_archives_and_nonmatching_package(self):
         name = 'example/catalog/Item'

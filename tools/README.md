@@ -80,6 +80,8 @@ python3 -B tools/java_jar_compare.py --before-jar before.jar --after-jar after.j
 
 字段和方法按名称及 JVM descriptor 匹配，descriptor 变化表现为移除旧成员和新增成员。泛型 `Signature` 属性和 JVM 标志分别报告。
 
+方法的 `Exceptions` 属性非空时，`exceptions` 按声明顺序列出异常类的全限定名。例如，`read()` 新增 `throws IOException` 时，即使 descriptor 不变，`methods.changed` 也会记录这项变化，`after.exceptions` 为 `["java.io.IOException"]`。工具只比较声明，调用方能否重新编译需要另行验证。
+
 使用 Python 标准库直接读取 ZIP 和 class，文件在内存中解析，无须解包或启动 Java。普通 JAR 的应用类从根目录读取，Spring Boot JAR 的应用类从 `BOOT-INF/classes/` 读取，跳过嵌套库。包过滤前检查所选应用类目录。其相对路径 `META-INF/versions/` 下若有按 Java 版本放置的类，则退出 2。
 
 若指定的包在两侧均无匹配、输入无效或解析失败，则退出 2。比较完成退出 0，是否有差异以 JSON 内容为准。方法实现和运行行为由实际测试验证。

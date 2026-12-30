@@ -66,8 +66,9 @@ class ClassReader:
             raise ValueError('invalid class reference')
         return self.text(index)
 
-    def attributes(self):
+    def attributes(self, *, method=False):
         signature = None
+        exceptions = None
         for _ in range(self.integer()):
             name = self.text(self.integer())
             size = self.integer(4)
@@ -75,11 +76,21 @@ class ClassReader:
                 if size != 2 or signature is not None:
                     raise ValueError('invalid Signature attribute')
                 signature = self.text(self.integer())
+            elif method and name == 'Exceptions':
+                if size < 2 or exceptions is not None:
+                    raise ValueError('invalid Exceptions attribute')
+                count = self.integer()
+                if size != 2 + 2 * count:
+                    raise ValueError('invalid Exceptions attribute length')
+                exceptions = [self.class_name(self.integer()).replace('/', '.') for _ in range(count)]
             else:
                 self.take(size)
-        return signature
+        result = {'signature': signature}
+        if exceptions:
+            result['exceptions'] = exceptions
+        return result
 
-    def members(self):
+    def members(self, *, methods=False):
         items = {}
         for _ in range(self.integer()):
             flags = self.integer()
@@ -89,7 +100,7 @@ class ClassReader:
             if key in items:
                 raise ValueError('duplicate class member')
             items[key] = {
-                'name': name, 'descriptor': descriptor, 'signature': self.attributes(), 'flags': flags,
+                'name': name, 'descriptor': descriptor, **self.attributes(method=methods), 'flags': flags,
             }
         return items
 
@@ -104,10 +115,10 @@ class ClassReader:
         superclass = self.class_name(superclass_index).replace('/', '.') if superclass_index else None
         interfaces = [self.class_name(self.integer()).replace('/', '.') for _ in range(self.integer())]
         fields = self.members()
-        methods = self.members()
+        methods = self.members(methods=True)
         declaration = {
             'flags': flags, 'superclass': superclass, 'interfaces': interfaces,
-            'signature': self.attributes(),
+            **self.attributes(),
         }
         if self.position != len(self.data):
             raise ValueError('unexpected trailing class file bytes')

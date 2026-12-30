@@ -1321,6 +1321,9 @@
     "workflows/examples/conclusion-challenge/requirements.md": {
       "mode": "current"
     },
+    "workflows/examples/concurrent-map-init/README.md": {
+      "mode": "current"
+    },
     "workflows/examples/config-effective/README.md": {
       "mode": "current"
     },

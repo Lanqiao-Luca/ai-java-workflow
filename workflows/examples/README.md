@@ -24,6 +24,7 @@
 - [Optional 的映射与缺席约定](optional-mapping/README.md)用 Java 核对 `map` 与 `flatMap` 的正常值、缺席及错误返回。
 - [异常传播与日志责任](exception-boundary/README.md)用 Java 验证缺席与失败的区别、原始异常链和单次诊断事件。
 - [按日志级别延迟计算消息](lazy-logging/README.md)用 Java 验证传参、禁用级别下的 `Supplier` 和开启级别后的记录。
+- [Map 查询区分缺键、空值和默认值](map-lookup-default/README.md)用 Java 核对缺键、显式空值和已有值在两种默认值策略下的结果。
 - [用 ConcurrentHashMap 原子初始化同一个键](concurrent-map-init/README.md)用 Java 核对同键并发复用、空结果和失败后的重新初始化。
 - [批量并发的总超时与逐项结果](batch-deadline/README.md)用 Java 同时观察按条目返回的成功、失败和取消。
 - [阻塞等待的中断传播](thread-interruption/README.md)用 Java 验证直接传播中断，以及转换异常时保留中断标志和原始原因。

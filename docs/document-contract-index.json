@@ -1366,6 +1366,9 @@
     "workflows/examples/local-evidence/README.md": {
       "mode": "current"
     },
+    "workflows/examples/map-lookup-default/README.md": {
+      "mode": "current"
+    },
     "workflows/examples/optional-mapping/README.md": {
       "mode": "current"
     },

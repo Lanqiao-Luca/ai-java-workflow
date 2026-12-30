@@ -78,6 +78,14 @@ Java 在进入日志方法前就会求出普通实参。占位符可以延迟消
 
 日志摘要只读取允许记录的必要数据，避免在计算中访问外部服务或修改业务状态。用计数器和内存日志接收器分别验证计算次数与记录数，覆盖级别开启及关闭。见[延迟计算日志消息案例](../workflows/examples/lazy-logging/README.md)。
 
+### Map 查询区分缺键、空值和默认值
+
+先确认当前 `Map` 实现是否允许存入 `null`，再约定缺键和显式空值各自的含义。以允许空值的 `HashMap` 为例，缺键与显式映射到 `null` 时，`get(key)` 都返回 `null`。需要判断是否存在映射时，使用 `containsKey(key)`。
+
+如果默认值只用于缺键，使用 `getOrDefault(key, fallback)`。若该键显式映射到 `null`，调用仍返回 `null`。如果接口约定两种情形都采用默认值，可以读取一次 `get(key)`，并在结果为 `null` 时返回默认值。对不允许空值的实现（例如 `ConcurrentHashMap`），先确认迁移后的契约能否表达原先的显式空值。共享可变映射中，分开调用 `containsKey` 和 `get` 时，中间可能发生更新。
+
+用缺键、显式空值和已有值分别核两种默认值策略。见 [Map 查询与默认值案例](../workflows/examples/map-lookup-default/README.md)。接口定义见 Java SE 8 的 `java.util.Map` API。
+
 ### 用 ConcurrentHashMap 原子初始化同一个键
 
 同一个 `ConcurrentHashMap` 中，可用 `computeIfAbsent` 原子地计算并建立缺失键的映射。计算返回非空值时，随后读取同一个键的调用可以复用该值，直到映射被移除或替换。保持计算短小，避免阻塞式外部 I/O、递归调用或在计算中更新该映射表。

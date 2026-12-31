@@ -17,7 +17,7 @@ def u2(*values):
     return struct.pack('>' + 'H' * len(values), *values)
 
 
-def class_file(name, fields=(), methods=(), parent='java/lang/Object', throws=None):
+def class_file(name, fields=(), methods=(), parent='java/lang/Object', throws=None, permits=None):
     constants = []
 
     def string(value):
@@ -45,7 +45,12 @@ def class_file(name, fields=(), methods=(), parent='java/lang/Object', throws=No
         return b''.join(result)
 
     descriptor = u2(0x0021, class_ref(name), class_ref(parent), 0)
-    descriptor += members(fields, 0x0001) + members(methods, 0x0101, throws) + u2(0)
+    descriptor += members(fields, 0x0001) + members(methods, 0x0101, throws)
+    if permits is None:
+        descriptor += u2(0)
+    else:
+        data = u2(len(permits), *map(class_ref, permits))
+        descriptor += u2(1, string('PermittedSubclasses')) + struct.pack('>I', len(data)) + data
     return bytes.fromhex('cafebabe0000003d') + u2(len(constants) + 1) + b''.join(constants) + descriptor
 
 
@@ -105,6 +110,53 @@ class JavaJarCompareTest(unittest.TestCase):
         self.assertEqual([item['descriptor'] for item in methods['removed']], ['()I'])
         self.assertEqual([item['descriptor'] for item in methods['added']], ['()J'])
         self.assertEqual(methods['changed'], [])
+
+    def test_permitted_subclasses_change_without_member_changes(self):
+        name = 'example/Shape'
+        before = class_file(name, permits=['example/Circle', 'example/Square'])
+        after = class_file(name, permits=['example/Circle'])
+        result = self.compare(self.jar('before.jar', [(f'{name}.class', before)]),
+                              self.jar('after.jar', [(f'BOOT-INF/classes/{name}.class', after)]))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        changes = json.loads(result.stdout)['changed_classes']
+        self.assertIn('example.Shape', changes)
+        change = changes['example.Shape']
+        self.assertEqual(change['declaration']['before']['permitted_subclasses'],
+                         ['example.Circle', 'example.Square'])
+        self.assertEqual(change['declaration']['after']['permitted_subclasses'], ['example.Circle'])
+        for members in ('fields', 'methods'):
+            self.assertEqual(change[members], {'added': [], 'removed': [], 'changed': []})
+
+    def test_empty_permitted_subclasses_differs_from_absent_attribute(self):
+        name = 'example/Shape'
+        entry = f'{name}.class'
+        plain = self.jar('plain.jar', [(entry, class_file(name))])
+        sealed = self.jar('sealed.jar', [(entry, class_file(name, permits=[]))])
+        result = self.compare(plain, sealed)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        changes = json.loads(result.stdout)['changed_classes']
+        self.assertIn('example.Shape', changes)
+        declaration = changes['example.Shape']['declaration']
+        self.assertNotIn('permitted_subclasses', declaration['before'])
+        self.assertEqual(declaration['after']['permitted_subclasses'], [])
+
+    def test_invalid_permitted_subclasses_attribute_is_rejected(self):
+        name = 'example/Shape'
+        entry = f'{name}.class'
+        data = class_file(name, permits=[])
+        good = self.jar('good.jar', [(entry, data)])
+        # The final class attribute has a two-byte count and no class references.
+        prefix, attribute = data[:-10], data[-8:]
+        for reason, invalid in (
+            ('invalid PermittedSubclasses attribute length', data[:-2] + u2(1)),
+            ('invalid class reference', prefix + u2(1) + attribute[:2] + struct.pack('>I', 4) + u2(1, 0)),
+            ('invalid PermittedSubclasses attribute', prefix + u2(2) + attribute * 2),
+        ):
+            with self.subTest(reason=reason):
+                result = self.compare(good, self.jar('bad.jar', [(entry, invalid)]))
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(reason, result.stderr)
+                self.assertEqual(result.stdout, '')
 
     def test_declared_exceptions_change_only_the_matching_overload(self):
         name = 'example/catalog/Item'

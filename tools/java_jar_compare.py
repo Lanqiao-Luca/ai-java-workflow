@@ -66,9 +66,9 @@ class ClassReader:
             raise ValueError('invalid class reference')
         return self.text(index)
 
-    def attributes(self, *, method=False):
+    def attributes(self, *, class_list_attribute=None):
         signature = None
-        exceptions = None
+        classes = None
         for _ in range(self.integer()):
             name = self.text(self.integer())
             size = self.integer(4)
@@ -76,18 +76,20 @@ class ClassReader:
                 if size != 2 or signature is not None:
                     raise ValueError('invalid Signature attribute')
                 signature = self.text(self.integer())
-            elif method and name == 'Exceptions':
-                if size < 2 or exceptions is not None:
-                    raise ValueError('invalid Exceptions attribute')
+            elif name == class_list_attribute:
+                if size < 2 or classes is not None:
+                    raise ValueError(f'invalid {name} attribute')
                 count = self.integer()
                 if size != 2 + 2 * count:
-                    raise ValueError('invalid Exceptions attribute length')
-                exceptions = [self.class_name(self.integer()).replace('/', '.') for _ in range(count)]
+                    raise ValueError(f'invalid {name} attribute length')
+                classes = [self.class_name(self.integer()).replace('/', '.') for _ in range(count)]
             else:
                 self.take(size)
         result = {'signature': signature}
-        if exceptions:
-            result['exceptions'] = exceptions
+        if class_list_attribute == 'Exceptions' and classes:
+            result['exceptions'] = classes
+        if class_list_attribute == 'PermittedSubclasses' and classes is not None:
+            result['permitted_subclasses'] = classes
         return result
 
     def members(self, *, methods=False):
@@ -99,9 +101,8 @@ class ClassReader:
             key = (name, descriptor)
             if key in items:
                 raise ValueError('duplicate class member')
-            items[key] = {
-                'name': name, 'descriptor': descriptor, **self.attributes(method=methods), 'flags': flags,
-            }
+            attributes = self.attributes(class_list_attribute='Exceptions' if methods else None)
+            items[key] = {'name': name, 'descriptor': descriptor, **attributes, 'flags': flags}
         return items
 
     def read(self):
@@ -118,7 +119,7 @@ class ClassReader:
         methods = self.members(methods=True)
         declaration = {
             'flags': flags, 'superclass': superclass, 'interfaces': interfaces,
-            **self.attributes(),
+            **self.attributes(class_list_attribute='PermittedSubclasses'),
         }
         if self.position != len(self.data):
             raise ValueError('unexpected trailing class file bytes')

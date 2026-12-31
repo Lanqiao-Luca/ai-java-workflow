@@ -8,6 +8,7 @@ Tools 与 Standards 平级，共同作为 Skill 的基础资源。Standards 定�
 
 | 用途 | 工具入口 | 当前边界 |
 | --- | --- | --- |
+| 条款选择与证据核对（实验） | [命令](rule-selection/select.py)、[示例](../docs/rule-selection.md) | 只读受信仓库的规则、差异和获准样本，不裁决代码正确性 |
 | 统一案例入口 | [命令控制](workflow_entry.py)、[CLI合同](../docs/cli.md) | 五个白名单案例，固定输入检查点、未知不重放；不执行任意命令或拦截Brain身份 |
 | 固定结构基准 | [评估工具](capability_benchmark.py) | 8个作者标注任务、同输入判定、原始计时及脚本还原；不证明工程收益 |
 | Maven Surefire 报告汇总 | [报告汇总工具](surefire_tally.py) | 合计已取得的报告，重跑标记单列，结果为 `PARSED_ONLY` |

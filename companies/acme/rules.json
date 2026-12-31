@@ -1,0 +1,6 @@
+{
+  "level": "L2", "owner": "acme", "version": "1.0.0",
+  "rules": [
+    {"id": "acme-type", "task": "code-review", "stack": ["java-17"], "require": "标出示例中对外返回的 Java 类型，供兼容性复核。"}
+  ]
+}

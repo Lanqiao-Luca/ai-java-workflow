@@ -1,0 +1,33 @@
+{
+  "registry": "d8e9cf2bca7e61bc244a0507d72550a0de222d84464b9c68acc12fde1347128a",
+  "packages": {
+    "companies/acme/rules.json": {
+      "version": "1.0.0",
+      "sha256": "24ab57888c80ba6ff0bd23683e74d23241b1ce30e3664ced5dc1b1e11c7e112e"
+    },
+    "companies/folio/rules.json": {
+      "version": "1.0.0",
+      "sha256": "357bc5d2e9ecf38ec8e8f70313ea5a77dd7582c696506149c9b16c8994d5675e"
+    },
+    "domains/library/rules.json": {
+      "version": "1.0.0",
+      "sha256": "db8500f0f70e49bd35a090a083c869e15888beca92427a0473f35879d3eefbb4"
+    },
+    "projects/shelf-index/rules.json": {
+      "version": "1.0.0",
+      "sha256": "67550f27cfc299882c32ddf75581c359b302bf31f3f0be42758226b58d1776f4"
+    },
+    "projects/shelf-reader/rules.json": {
+      "version": "1.0.0",
+      "sha256": "e76ec1159c5909b43b140725906b866646be925fa0d3ba87188431cd8a06abab"
+    },
+    "projects/shelf-service/rules.json": {
+      "version": "1.0.0",
+      "sha256": "447707c90ff2431cb9794d426ce937f88f14ca434a14a55b7fb7641d1ebed257"
+    },
+    "standards/rules.json": {
+      "version": "1.0.0",
+      "sha256": "d43f2b3ae0c52162e1716014f0824ac463a5143bc8e8c42bec4cbe295c3825f9"
+    }
+  }
+}

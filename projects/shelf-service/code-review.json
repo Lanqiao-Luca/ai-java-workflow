@@ -1,0 +1,29 @@
+{
+  "selection": "724c8ad97e7fc8c58826d991b861fd3b1695b3de9d4df5114514da1b1e1abc6d",
+  "lines": {
+    "review-change": {
+      "line": 8,
+      "text": "+        return mapper.title(bookKey);"
+    },
+    "mapper-input": {
+      "line": 12,
+      "text": "     @Select(\"SELECT title FROM books WHERE book_key = #{key}\")"
+    },
+    "spring-wiring": {
+      "line": 4,
+      "text": " @Service"
+    },
+    "acme-type": {
+      "line": 6,
+      "text": "     String title(String bookKey) {"
+    },
+    "book-key": {
+      "line": 13,
+      "text": "     String title(@Param(\"key\") String key);"
+    },
+    "service-lookup": {
+      "line": 8,
+      "text": "+        return mapper.title(bookKey);"
+    }
+  }
+}

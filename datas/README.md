@@ -13,6 +13,8 @@
 
 [示例程序](../workflows/examples/local-evidence/run.py)用 `--bound` 读取这张表，将它与独立的[示例许可清单](../workflows/examples/local-evidence/scope.json)交给[本地采集器](../tools/local_evidence.py)。只改 lab 记录中的文件摘要，本次许可就无法匹配。若只改文件内容且仍在字节预算内，登记与许可仍能匹配，采集器核对摘要时会返回 `STALE`，示例程序会因未取得预期命中而报错。
 
+[条款选择实验](../docs/rule-selection.md)把 `shelf-service` 的目录核对限定到以上 `shelf/lab/catalog`，复用同一采集器与许可清单。其他书架项目即使属于同一公司或同一领域也不能借用该资料。
+
 维护新样例时，先确认哪些资料允许公开。登记相对路径和预期摘要，保留来源变化的有效期。实际机器的目录、授权记录和采集结果留在获准的运行环境。
 
 [采集前检](../standards/evidence-collection.md) · [换机演练](../docs/project-evidence.md) · [项目入口](../README.md)

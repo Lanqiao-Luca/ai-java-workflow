@@ -1,0 +1,6 @@
+{
+  "level": "L2", "owner": "folio", "version": "1.0.0",
+  "rules": [
+    {"id": "folio-name", "task": "code-review", "stack": [], "require": "标出书架组件名，核对示例命名。"}
+  ]
+}

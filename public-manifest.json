@@ -157,6 +157,16 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "companies/acme/rules.json",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "companies/folio/rules.json",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "datas/README.md",
       "origin": "newly_written",
       "status": "reviewed_candidate"
@@ -582,6 +592,11 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "docs/rule-selection.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "docs/spring-build-sandbox-plan.md",
       "origin": "newly_written_execution_plan",
       "status": "reviewed_candidate"
@@ -593,6 +608,11 @@
     },
     {
       "path": "docs/validation-guide.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "domains/library/rules.json",
       "origin": "newly_written",
       "status": "reviewed_candidate"
     },
@@ -1942,6 +1962,36 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "projects/registry.json",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "projects/shelf-index/rules.json",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "projects/shelf-reader/rules.json",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "projects/shelf-service/candidate.diff",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "projects/shelf-service/code-review.json",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "projects/shelf-service/rules.json",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "public-manifest.json",
       "origin": "newly_written",
       "status": "reviewed_candidate"
@@ -2392,6 +2442,11 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "standards/rules.json",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "standards/semantic-review.md",
       "origin": "newly_written",
       "status": "reviewed_candidate"
@@ -2578,6 +2633,11 @@
     },
     {
       "path": "tests/test_public_history.py",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "tests/test_rule_selection.py",
       "origin": "newly_written",
       "status": "reviewed_candidate"
     },
@@ -2788,6 +2848,21 @@
     },
     {
       "path": "tools/public_history.py",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "tools/rule-selection/lock.json",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "tools/rule-selection/select.py",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "tools/rule_selection.py",
       "origin": "newly_written",
       "status": "reviewed_candidate"
     },

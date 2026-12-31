@@ -1,0 +1,14 @@
+--- a/Shelf.java
++++ b/Shelf.java
+@@ -1,10 +1,10 @@
+ @Service
+ record Shelf(BookMapper mapper) {
+     String title(String bookKey) {
+-        return bookKey;
++        return mapper.title(bookKey);
+     }
+ }
+ interface BookMapper {
+     @Select("SELECT title FROM books WHERE book_key = #{key}")
+     String title(@Param("key") String key);
+ }

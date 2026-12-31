@@ -1,0 +1,7 @@
+{
+  "level": "L4", "owner": "shelf-service", "version": "1.0.0",
+  "rules": [
+    {"id": "service-lookup", "task": "code-review", "stack": ["java-17", "mybatis"], "require": "定位书架服务调用映射器的位置，核对参数传递。"},
+    {"id": "catalog-marker", "task": "code-review", "stack": [], "proof": "catalog", "require": "在获准的 shelf/lab/catalog 样本中核对 ALPHA 标记。"}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "level": "L4", "owner": "shelf-reader", "version": "1.0.0",
+  "rules": [
+    {"id": "reader-display", "task": "code-review", "stack": [], "require": "定位书名展示字段的取值。"}
+  ]
+}

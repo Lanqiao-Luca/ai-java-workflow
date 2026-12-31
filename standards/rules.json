@@ -1,0 +1,9 @@
+{
+  "level": "L1", "owner": "general", "version": "1.0.0",
+  "rules": [
+    {"id": "review-change", "task": "code-review", "stack": [], "require": "定位改变返回值或副作用的候选行，对照旧行为核实意图。"},
+    {"id": "implementation-entry", "task": "implementation", "stack": [], "require": "定位实现入口，说明调用者与改动范围。"},
+    {"id": "spring-wiring", "task": "code-review", "stack": ["spring-boot"], "require": "定位组件声明，核对实际装配边界。"},
+    {"id": "mapper-input", "task": "code-review", "stack": ["mybatis"], "require": "定位查询参数，核对值绑定与输入来源。"}
+  ]
+}

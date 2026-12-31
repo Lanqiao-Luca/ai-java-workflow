@@ -235,6 +235,9 @@
     "docs/public-baseline/README.md": {
       "mode": "current"
     },
+    "docs/rule-selection.md": {
+      "mode": "current"
+    },
     "docs/spring-build-sandbox-plan.md": {
       "mode": "preserved",
       "sha256": "9cfc5ac92feab27a6b2865fcf26808d23c442e13b3200010192481ec1a05cefd",

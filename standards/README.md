@@ -6,6 +6,8 @@
 
 独立维护方法和验收判据，与 [Tools](../tools/README.md) 平级，由 Skill 组合采用。按当前问题选择，不要求每轮全量加载。
 
+[L1 选用清单](rules.json)将通用审查和实现任务映射到必验项。使用条件、版本及与项目条款的组合见[离线实验](../docs/rule-selection.md)。方法正文仍按下列入口查阅。
+
 - [可比能力评估 CE01–CE05](capability-evaluation.md)
 - [本地文件来源 LF01–LF04](local-evidence.md)
 - [重要结论反证 CH01–CH04](conclusion-challenge.md)

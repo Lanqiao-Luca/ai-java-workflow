@@ -1,0 +1,15 @@
+{
+  "shelf-service": {
+    "company": "acme", "domain": "library", "environment": "lab",
+    "stack": ["java-17", "spring-boot", "mybatis"],
+    "candidate": "174d91da9688ad41ce6e848ad9a6a0679cf4b67df05dee21044dfc1fee203e75"
+  },
+  "shelf-index": {
+    "company": "acme", "domain": "not-applicable", "environment": "preview",
+    "stack": ["java-17"], "candidate": "unknown"
+  },
+  "shelf-reader": {
+    "company": "folio", "domain": "library", "environment": "preview",
+    "stack": ["java-17", "spring-boot"], "candidate": "unknown"
+  }
+}

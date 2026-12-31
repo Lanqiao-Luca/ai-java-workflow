@@ -1,0 +1,6 @@
+{
+  "level": "L4", "owner": "shelf-index", "version": "1.0.0",
+  "rules": [
+    {"id": "index-entry", "task": "code-review", "stack": [], "require": "定位生成书架索引条目的入口。"}
+  ]
+}

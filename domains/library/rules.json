@@ -1,0 +1,6 @@
+{
+  "level": "L3", "owner": "library", "version": "1.0.0",
+  "rules": [
+    {"id": "book-key", "task": "code-review", "stack": [], "require": "定位图书标识的传递位置，区分书名与标识。"}
+  ]
+}

@@ -8,13 +8,7 @@
 
 ## 先选职责，再确定要审什么
 
-```mermaid
-flowchart LR
-    P["Standards<br/>判据"] --> S["Skill<br/>适配"]
-    T["Tools<br/>执行"] --> S
-    S --> A["Agent<br/>负责"] --> W["Workflow<br/>分阶段"] --> L["Loop<br/>有限重复"] --> G["Graph<br/>组织依赖"]
-    K["L1 通用研发 · L2 公司<br/>L3 领域 · L4 项目"] -.-> S
-```
+![Standards 和 Tools 由 Skill 组合，Agent 负责执行，Workflow、Loop、Graph 逐层组织任务。Skill 按需采用通用研发、公司、领域和项目知识。](docs/diagrams/architecture.png)
 
 **Standards → Skill → Agent → Workflow → Loop → Graph** 是六层能力的组装顺序。Tools 与 Standards 平级。[Brain](brain/README.md) 自上而下按 Graph → Loop → Workflow → Agent 选适用入口。单次代码审查可以直接交给[代码审查者](agents/code-reviewer.md)。另一维决定知识范围，通用规则可单用，公司和领域按项目登记独立组合。
 
@@ -54,25 +48,7 @@ python3 tools/rule-selection/select.py --project shelf-service --task code-revie
 
 [Brain](brain/README.md) 按 Graph → Loop → Workflow → Agent 判断本轮需要哪一层，直接进入适用的合同、模板或已有实例。图的下半部分以通用解释和项目取证为例，展示任务交给 Agent 后的两条路径。
 
-```mermaid
-flowchart TD
-    B[Brain] -->|多目标依赖| G[Graph]
-    B -->|同目标有界重复| L[Loop]
-    B -->|单轮阶段协作| W[Workflow]
-    B -->|专项任务| A[Agent]
-    G --> L
-    G -.->|不需重复的节点| W
-    L --> W
-    W --> A
-    A --> S[Skill]
-    S --> P[Standards]
-    P -->|通用解释| E[直接说明]
-    P -->|项目取证| D[Datas 定位资料]
-    D -->|唯一匹配| V{独立核对授权}
-    D -->|缺失或冲突| X[停止本次读取]
-    V -->|通过| T[Tools 读取资料]
-    V -->|未通过| X
-```
+![Brain 按任务选择 Graph、Loop、Workflow 或 Agent。Agent 经 Skill 采用 Standards，通用解释直接说明。取证须经 Datas 唯一匹配、独立核对授权后由 Tools 读取，缺失、冲突或未获许可时停止。](docs/diagrams/routing.png)
 
 任务协调者协助运行已选实例。专项任务可以直接交给 Agent，阶段 Agent 沿用原任务进度。现有 CLI 不会自动读取 Brain 路由或拦截调用者身份。
 
@@ -254,14 +230,7 @@ python3 -B scripts/check_all.py
 
 ## 一条研发链怎样推进
 
-```mermaid
-flowchart LR
-    R[需求与验收] --> I[设计与实现]
-    I --> V[测试与验证]
-    V --> C[同候选审查]
-    C --> D[交付与接续]
-    C -->|有具体发现且预算允许| I
-```
+![需求与验收 → 设计与实现 → 测试与验证 → 同候选审查 → 交付与接续。有具体发现且预算允许时回到设计与实现。](docs/diagrams/development.png)
 
 这张图描述研发任务的阶段推进。各阶段按上面的框架架构选择职责与方法；简单任务可以直接从所需 Agent 开始，不要求启用全部层级。
 

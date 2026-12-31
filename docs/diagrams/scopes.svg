@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 524" width="900" height="524" role="img" aria-labelledby="title desc">
+  <title id="title">通用任务与项目任务的知识作用域</title>
+  <desc id="desc">通用任务只用 L1。项目核准环境与技术栈，按声明独立组合公司、领域及项目条款，交审查者核验。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor: middle; }
+    path { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <polygon points="0,0 8,4 0,8" fill="#476283"/>
+    </marker>
+  </defs>
+  <rect width="900" height="524" fill="#f8fafc"/>
+  <!-- 通用入口不读取项目注册表 -->
+  <rect x="20" y="20" width="190" height="60" rx="12" fill="#122f50" stroke="#122f50" stroke-width="1.5"/>
+  <text x="115" y="57" font-size="21" fill="white" font-weight="600">仅通用任务</text>
+  <rect x="270" y="20" width="610" height="60" rx="12" fill="#122f50" stroke="#122f50" stroke-width="1.5"/>
+  <text x="575" y="57" font-size="21" fill="white" font-weight="600">已确认的项目</text>
+  <path d="M115 80 V221" stroke="#476283" marker-end="url(#arrow)"/>
+  <path d="M575 80 V108" stroke="#476283" marker-end="url(#arrow)"/>
+  <rect x="270" y="110" width="610" height="60" rx="12" fill="#e7f0ff" stroke="#87ace4" stroke-width="1.5"/>
+  <text x="575" y="147" font-size="21" fill="#184e9f" font-weight="600">注册表核对归属、环境与技术栈</text>
+  <path d="M270 140 H165 V221" stroke="#476283" marker-end="url(#arrow)"/>
+  <path d="M575 170 V191 M338 191 H785" stroke="#476283"/>
+  <path d="M338 191 V221" stroke="#476283" marker-end="url(#arrow)"/>
+  <path d="M562 191 V221" stroke="#476283" marker-end="url(#arrow)"/>
+  <path d="M785 191 V221" stroke="#476283" marker-end="url(#arrow)"/>
+  <rect x="20" y="223" width="190" height="84" rx="12" fill="#e0f5ef" stroke="#6ebcb0" stroke-width="1.5"/>
+  <text x="115" y="260" font-size="21" fill="#086560" font-weight="700">L1 通用研发</text>
+  <text x="115" y="286" font-size="18" fill="#375473" font-weight="500">通用必选</text>
+  <path d="M115 307 V330" stroke="#476283"/>
+  <rect x="243" y="223" width="190" height="84" rx="12" fill="white" stroke="#becede" stroke-width="1.5"/>
+  <text x="338" y="260" font-size="21" fill="#122f50" font-weight="700">L2 公司</text>
+  <text x="338" y="286" font-size="18" fill="#375473" font-weight="500">按公司声明</text>
+  <path d="M338 307 V330" stroke="#476283"/>
+  <rect x="467" y="223" width="190" height="84" rx="12" fill="white" stroke="#becede" stroke-width="1.5"/>
+  <text x="562" y="260" font-size="21" fill="#122f50" font-weight="700">L3 领域</text>
+  <text x="562" y="286" font-size="18" fill="#375473" font-weight="500">按领域声明</text>
+  <path d="M562 307 V330" stroke="#476283"/>
+  <rect x="690" y="223" width="190" height="84" rx="12" fill="white" stroke="#becede" stroke-width="1.5"/>
+  <text x="785" y="260" font-size="21" fill="#122f50" font-weight="700">L4 项目</text>
+  <text x="785" y="286" font-size="18" fill="#375473" font-weight="500">当前项目专用</text>
+  <path d="M785 307 V330" stroke="#476283"/>
+  <path d="M115 330 H785 M450 330 V351" stroke="#476283" marker-end="url(#arrow)"/>
+  <rect x="20" y="353" width="860" height="60" rx="12" fill="#e7f0ff" stroke="#87ace4" stroke-width="1.5"/>
+  <text x="450" y="390" font-size="21" fill="#184e9f" font-weight="600">按任务和技术栈选择，拒绝重复与冲突</text>
+  <path d="M450 413 V442" stroke="#476283" marker-end="url(#arrow)"/>
+  <rect x="20" y="444" width="860" height="60" rx="12" fill="#e0f5ef" stroke="#6ebcb0" stroke-width="1.5"/>
+  <text x="450" y="481" font-size="21" fill="#086560" font-weight="600">交审查者核对绑定、来源和必验项</text>
+</svg>

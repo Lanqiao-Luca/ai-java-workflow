@@ -10,30 +10,7 @@
 
 Brain 按 **Graph → Loop → Workflow → Agent** 判断入口，直接进入适用层。高层把任务交给责任 Agent，由 Agent 通过 Skill 使用规则和工具。Brain 不直接执行底层方法或调用工具。下图以通用解释和项目取证为例，展示两种任务怎样使用已组装的能力。
 
-```mermaid
-flowchart TD
-    B[Brain] -->|多目标依赖| G[Graph]
-    B -->|同目标有界重复| L[Loop]
-    B -->|单轮阶段协作| W[Workflow]
-    B -->|专项任务| A[Agent]
-    G --> L
-    G -.->|不需重复的节点| W
-    L --> W
-    W --> A
-    A --> S[Skill]
-    S --> P[Standards]
-    S -->|实验：按任务选条款| R["适用知识范围"]
-    K1["L1 通用研发"] --> R
-    K2["L2 公司"] --> R
-    K3["L3 领域"] --> R
-    K4["L4 项目"] --> R
-    P -->|通用解释| E[直接说明]
-    P -->|项目取证| D[Datas 定位资料]
-    D -->|唯一匹配| V{独立核对授权}
-    D -->|缺失或冲突| X[停止本次读取]
-    V -->|通过| T[Tools 读取资料]
-    V -->|未通过| X
-```
+![Brain 按任务选择 Graph、Loop、Workflow 或 Agent。Agent 经 Skill 采用 Standards，通用解释直接说明。取证须经 Datas 唯一匹配、独立核对授权后由 Tools 读取，缺失、冲突或未获许可时停止。](../docs/diagrams/routing.png)
 
 通用解释可以跳过 Datas。核实项目事实时，按[职责路由](routing.md)交给证据采集者，沿 **Agent → Skill → Standards → Datas → 独立核对授权 → Tools** 取证。[Datas](../datas/README.md) 按项目、环境、资源和核对时点定位唯一有效的资料登记。登记不授予读取许可。没有有效记录、同时匹配多条或授权不符时停止本次读取，见[项目资料绑定示例](../docs/project-evidence.md)。
 

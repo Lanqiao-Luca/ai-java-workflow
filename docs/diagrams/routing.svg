@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 710" width="900" height="710" role="img" aria-labelledby="title desc">
+  <title id="title">Brain 路由和取证边界</title>
+  <desc id="desc">按需进入 Graph、Loop、Workflow 或 Agent。Agent 通过 Skill 使用 Standards。通用解释直接说明，项目取证须经 Datas 唯一匹配和独立授权后交给 Tools。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor: middle; }
+    path { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <polygon points="0,0 8,4 0,8" fill="#476283"/>
+    </marker>
+  </defs>
+  <rect width="900" height="710" fill="#f8fafc"/>
+  <!-- Brain 根据任务选择起点，组织层向右交接 -->
+  <rect x="272" y="18" width="356" height="54" rx="12" fill="#122f50" stroke="#122f50" stroke-width="1.5"/>
+  <text x="450" y="52" font-size="22" fill="white" font-weight="600">Brain · 按任务选择入口</text>
+  <path d="M450 72 V90 M120 90 H780" stroke="#476283"/>
+  <path d="M120 90 V108" stroke="#476283" marker-end="url(#arrow)"/>
+  <rect x="24" y="110" width="192" height="80" rx="12" fill="#e7f0ff" stroke="#87ace4" stroke-width="1.5"/>
+  <text x="120" y="145" font-size="22" fill="#184e9f" font-weight="700">Graph</text>
+  <text x="120" y="171" font-size="18" fill="#375473" font-weight="500">多目标依赖</text>
+  <path d="M340 90 V108" stroke="#476283" marker-end="url(#arrow)"/>
+  <rect x="244" y="110" width="192" height="80" rx="12" fill="#e7f0ff" stroke="#87ace4" stroke-width="1.5"/>
+  <text x="340" y="145" font-size="22" fill="#184e9f" font-weight="700">Loop</text>
+  <text x="340" y="171" font-size="18" fill="#375473" font-weight="500">同目标有界重复</text>
+  <path d="M216 150 h26" stroke="#476283" marker-end="url(#arrow)"/>
+  <path d="M560 90 V108" stroke="#476283" marker-end="url(#arrow)"/>
+  <rect x="464" y="110" width="192" height="80" rx="12" fill="#e7f0ff" stroke="#87ace4" stroke-width="1.5"/>
+  <text x="560" y="145" font-size="22" fill="#184e9f" font-weight="700">Workflow</text>
+  <text x="560" y="171" font-size="18" fill="#375473" font-weight="500">单轮阶段协作</text>
+  <path d="M436 150 h26" stroke="#476283" marker-end="url(#arrow)"/>
+  <path d="M780 90 V108" stroke="#476283" marker-end="url(#arrow)"/>
+  <rect x="684" y="110" width="192" height="80" rx="12" fill="#122f50" stroke="#122f50" stroke-width="1.5"/>
+  <text x="780" y="145" font-size="22" fill="white" font-weight="700">Agent</text>
+  <text x="780" y="171" font-size="18" fill="#e1f0ff" font-weight="500">专项任务</text>
+  <path d="M656 150 h26" stroke="#476283" marker-end="url(#arrow)"/>
+  <path d="M120 190 V226 H560 V192" stroke="#476283" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="340" y="217" font-size="18" fill="#375473" font-weight="600">不需重复的节点</text>
+  <path d="M780 190 V268" stroke="#476283" marker-end="url(#arrow)"/>
+  <!-- Skill 采用方法，按需确定知识范围 -->
+  <rect x="24" y="270" width="598" height="66" rx="12" fill="#e0f5ef" stroke="#6ebcb0" stroke-width="1.5"/>
+  <text x="116" y="310" font-size="20" fill="#086560" font-weight="600">L1 通用研发</text>
+  <text x="282" y="310" font-size="20" fill="#086560" font-weight="600">L2 公司</text>
+  <text x="418" y="310" font-size="20" fill="#086560" font-weight="600">L3 领域</text>
+  <text x="552" y="310" font-size="20" fill="#086560" font-weight="600">L4 项目</text>
+  <rect x="684" y="270" width="192" height="66" rx="12" fill="#e0f5ef" stroke="#6ebcb0" stroke-width="1.5"/>
+  <text x="780" y="310" font-size="23" fill="#086560" font-weight="600">Skill</text>
+  <path d="M684 303 H624" stroke="#476283" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="542" y="260" font-size="17" fill="#086560" font-weight="600">实验 · 按任务选条款</text>
+  <path d="M780 336 V380" stroke="#476283" marker-end="url(#arrow)"/>
+  <rect x="684" y="382" width="192" height="60" rx="12" fill="#e7f0ff" stroke="#87ace4" stroke-width="1.5"/>
+  <text x="780" y="419" font-size="22" fill="#184e9f" font-weight="600">Standards</text>
+  <rect x="354" y="382" width="192" height="60" rx="12" fill="white" stroke="#becede" stroke-width="1.5"/>
+  <text x="450" y="419" font-size="21" fill="#122f50" font-weight="600">直接说明</text>
+  <path d="M684 412 H548" stroke="#476283" marker-end="url(#arrow)"/>
+  <text x="615" y="403" font-size="18" fill="#375473" font-weight="600">通用解释</text>
+  <!-- 项目取证只在资料唯一匹配且许可通过时继续 -->
+  <path d="M780 442 V500" stroke="#476283" marker-end="url(#arrow)"/>
+  <text x="728" y="478" font-size="18" fill="#375473" font-weight="600">项目取证</text>
+  <rect x="684" y="502" width="192" height="78" rx="12" fill="#e7f0ff" stroke="#87ace4" stroke-width="1.5"/>
+  <text x="780" y="536" font-size="21" fill="#184e9f" font-weight="700">Datas</text>
+  <text x="780" y="562" font-size="18" fill="#375473" font-weight="500">定位资料</text>
+  <rect x="354" y="502" width="192" height="78" rx="12" fill="#122f50" stroke="#122f50" stroke-width="1.5"/>
+  <text x="450" y="536" font-size="20" fill="white" font-weight="700">独立核对授权</text>
+  <text x="450" y="562" font-size="17" fill="#e1f0ff" font-weight="500">确认本次读取范围</text>
+  <rect x="24" y="502" width="192" height="78" rx="12" fill="#e0f5ef" stroke="#6ebcb0" stroke-width="1.5"/>
+  <text x="120" y="536" font-size="21" fill="#086560" font-weight="700">Tools</text>
+  <text x="120" y="562" font-size="18" fill="#375473" font-weight="500">读取资料</text>
+  <path d="M684 541 H548" stroke="#476283" marker-end="url(#arrow)"/>
+  <text x="615" y="532" font-size="18" fill="#375473" font-weight="600">唯一匹配</text>
+  <path d="M354 541 H218" stroke="#476283" marker-end="url(#arrow)"/>
+  <text x="285" y="532" font-size="18" fill="#375473" font-weight="600">通过</text>
+  <rect x="354" y="636" width="522" height="52" rx="12" fill="#fff0ec" stroke="#df9184" stroke-width="1.5"/>
+  <text x="615" y="669" font-size="20" fill="#96382c" font-weight="600">停止本次读取</text>
+  <path d="M450 580 V634" stroke="#476283" marker-end="url(#arrow)"/>
+  <text x="502" y="614" font-size="18" fill="#96382c" font-weight="600">未通过</text>
+  <path d="M780 580 V634" stroke="#476283" marker-end="url(#arrow)"/>
+  <text x="706" y="614" font-size="18" fill="#96382c" font-weight="600">缺失或冲突</text>
+</svg>

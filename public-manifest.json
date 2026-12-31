@@ -207,6 +207,46 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "docs/diagrams/architecture.png",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "docs/diagrams/architecture.svg",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "docs/diagrams/development.png",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "docs/diagrams/development.svg",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "docs/diagrams/routing.png",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "docs/diagrams/routing.svg",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "docs/diagrams/scopes.png",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "docs/diagrams/scopes.svg",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "docs/docker-sandbox-plan.md",
       "origin": "newly_written",
       "status": "reviewed_candidate"

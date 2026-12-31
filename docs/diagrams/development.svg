@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 160" width="900" height="160" role="img" aria-labelledby="title desc">
+  <title id="title">研发阶段与整改</title>
+  <desc id="desc">从需求到实现、验证、同候选审查和交付。发现具体问题且预算允许时回到设计与实现。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor: middle; }
+    path { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <polygon points="0,0 8,4 0,8" fill="#476283"/>
+    </marker>
+  </defs>
+  <rect width="900" height="160" fill="#f8fafc"/>
+  <!-- 阶段交接与有条件的整改 -->
+  <rect x="20" y="20" width="148" height="62" rx="12" fill="#e7f0ff" stroke="#87ace4" stroke-width="1.5"/>
+  <text x="94" y="58" font-size="21" fill="#184e9f" font-weight="600">需求与验收</text>
+  <rect x="198" y="20" width="148" height="62" rx="12" fill="#e7f0ff" stroke="#87ace4" stroke-width="1.5"/>
+  <text x="272" y="58" font-size="21" fill="#184e9f" font-weight="600">设计与实现</text>
+  <path d="M168 51 h28" stroke="#476283" marker-end="url(#arrow)"/>
+  <rect x="376" y="20" width="148" height="62" rx="12" fill="#e7f0ff" stroke="#87ace4" stroke-width="1.5"/>
+  <text x="450" y="58" font-size="21" fill="#184e9f" font-weight="600">测试与验证</text>
+  <path d="M346 51 h28" stroke="#476283" marker-end="url(#arrow)"/>
+  <rect x="554" y="20" width="148" height="62" rx="12" fill="#122f50" stroke="#122f50" stroke-width="1.5"/>
+  <text x="628" y="58" font-size="21" fill="white" font-weight="600">同候选审查</text>
+  <path d="M524 51 h28" stroke="#476283" marker-end="url(#arrow)"/>
+  <rect x="732" y="20" width="148" height="62" rx="12" fill="#e0f5ef" stroke="#6ebcb0" stroke-width="1.5"/>
+  <text x="806" y="58" font-size="21" fill="#086560" font-weight="600">交付与接续</text>
+  <path d="M702 51 h28" stroke="#476283" marker-end="url(#arrow)"/>
+  <path d="M628 82 V137 H272 V84" stroke="#476283" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="450" y="125" font-size="19" fill="#375473" font-weight="600">有具体发现且预算允许</text>
+</svg>

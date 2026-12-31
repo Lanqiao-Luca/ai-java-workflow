@@ -34,20 +34,7 @@ python3 tools/rule-selection/select.py --project shelf-service --task code-revie
 
 ## 四层知识怎样组合
 
-```mermaid
-flowchart TD
-    G["仅通用任务"] --> A["L1 通用研发"]
-    P["已确认的项目"] --> R["注册表核对归属、环境与技术栈"]
-    R --> A
-    R -->|声明公司| B["L2 公司"]
-    R -->|声明领域| C["L3 领域"]
-    R --> D["L4 项目"]
-    A --> M["按任务和技术栈选择，拒绝重复与冲突"]
-    B --> M
-    C --> M
-    D --> M
-    M --> S["交审查者核绑定、来源和必验项"]
-```
+![通用任务只选 L1。项目先核注册归属、环境与技术栈，按声明独立组合 L2 公司、L3 领域及 L4 项目条款。拒绝重复与冲突，交审查者核对绑定、来源和必验项。](diagrams/scopes.png)
 
 | [登记项目](../projects/registry.json) | 公司 | 领域 | 环境与技术栈 | 项目条款 |
 | --- | --- | --- | --- | --- |

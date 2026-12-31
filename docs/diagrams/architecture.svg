@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 254" width="900" height="254" role="img" aria-labelledby="title desc">
+  <title id="title">六层能力与四层知识</title>
+  <desc id="desc">Standards 和 Tools 平级，由 Skill 组合。Agent 承担责任，Workflow、Loop、Graph 逐层组织任务。Skill 按需采用 L1 到 L4。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor: middle; }
+    path { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <polygon points="0,0 8,4 0,8" fill="#476283"/>
+    </marker>
+  </defs>
+  <rect width="900" height="254" fill="#f8fafc"/>
+  <!-- 基础资源与六层能力 -->
+  <rect x="20" y="18" width="190" height="52" rx="12" fill="#e7f0ff" stroke="#87ace4" stroke-width="1.5"/>
+  <text x="115" y="51" font-size="19" fill="#184e9f" font-weight="600">Standards · 判据</text>
+  <rect x="20" y="94" width="190" height="52" rx="12" fill="#e7f0ff" stroke="#87ace4" stroke-width="1.5"/>
+  <text x="115" y="127" font-size="19" fill="#184e9f" font-weight="600">Tools · 执行</text>
+  <path d="M210 44 H224 V82 H240" stroke="#476283" marker-end="url(#arrow)"/>
+  <path d="M210 120 H224 V82 H240" stroke="#476283" marker-end="url(#arrow)"/>
+  <rect x="242" y="40" width="98" height="84" rx="12" fill="#e0f5ef" stroke="#6ebcb0" stroke-width="1.5"/>
+  <text x="291" y="77" font-size="21" fill="#086560" font-weight="700">Skill</text>
+  <text x="291" y="103" font-size="18" fill="#375473" font-weight="500">适配</text>
+  <rect x="370" y="40" width="100" height="84" rx="12" fill="#122f50" stroke="#122f50" stroke-width="1.5"/>
+  <text x="420" y="77" font-size="21" fill="white" font-weight="700">Agent</text>
+  <text x="420" y="103" font-size="18" fill="#e1f0ff" font-weight="500">负责</text>
+  <rect x="500" y="40" width="126" height="84" rx="12" fill="white" stroke="#becede" stroke-width="1.5"/>
+  <text x="563" y="77" font-size="21" fill="#122f50" font-weight="700">Workflow</text>
+  <text x="563" y="103" font-size="18" fill="#375473" font-weight="500">分阶段</text>
+  <rect x="656" y="40" width="98" height="84" rx="12" fill="white" stroke="#becede" stroke-width="1.5"/>
+  <text x="705" y="77" font-size="21" fill="#122f50" font-weight="700">Loop</text>
+  <text x="705" y="103" font-size="18" fill="#375473" font-weight="500">有限重复</text>
+  <rect x="784" y="40" width="96" height="84" rx="12" fill="white" stroke="#becede" stroke-width="1.5"/>
+  <text x="832" y="77" font-size="21" fill="#122f50" font-weight="700">Graph</text>
+  <text x="832" y="103" font-size="18" fill="#375473" font-weight="500">组织依赖</text>
+  <path d="M340 82 h28" stroke="#476283" marker-end="url(#arrow)"/>
+  <path d="M470 82 h28" stroke="#476283" marker-end="url(#arrow)"/>
+  <path d="M626 82 h28" stroke="#476283" marker-end="url(#arrow)"/>
+  <path d="M754 82 h28" stroke="#476283" marker-end="url(#arrow)"/>
+  <!-- 按需组合知识，交由 Skill 适配 -->
+  <rect x="20" y="170" width="860" height="64" rx="12" fill="#e0f5ef" stroke="#6ebcb0" stroke-width="1.5"/>
+  <text x="108" y="209" font-size="21" fill="#086560" font-weight="700">知识作用域</text>
+  <text x="235" y="209" font-size="20" fill="#086560" font-weight="700">L1</text>
+  <text x="301" y="209" font-size="20" fill="#122f50" font-weight="600">通用研发</text>
+  <text x="431" y="209" font-size="20" fill="#086560" font-weight="700">L2</text>
+  <text x="477" y="209" font-size="20" fill="#122f50" font-weight="600">公司</text>
+  <text x="580" y="209" font-size="20" fill="#086560" font-weight="700">L3</text>
+  <text x="626" y="209" font-size="20" fill="#122f50" font-weight="600">领域</text>
+  <text x="730" y="209" font-size="20" fill="#086560" font-weight="700">L4</text>
+  <text x="776" y="209" font-size="20" fill="#122f50" font-weight="600">项目</text>
+  <path d="M291 170 V127" stroke="#476283" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+</svg>

@@ -86,6 +86,12 @@ Java 在进入日志方法前就会求出普通实参。占位符可以延迟消
 
 用缺键、显式空值和已有值分别核两种默认值策略。见 [Map 查询与默认值案例](../workflows/examples/map-lookup-default/README.md)。接口定义见 Java SE 8 的 `java.util.Map` API。
 
+### 用 Map.entrySet 遍历并更新已有值
+
+一次遍历要同时使用键和值时，通过 `map.entrySet()` 取得条目，再调用 `getKey()` 和 `getValue()`。条目集合是原映射的视图。遍历顺序取决于具体映射的契约，例如按插入顺序构造的 `LinkedHashMap`。
+
+如果当前映射支持条目修改，可在遍历中用当前条目的 `setValue()` 替换已有值。该操作写回原映射并返回旧值。不可修改映射的条目可能抛出 `UnsupportedOperationException`，应先核对实际实现的契约。需要增删映射时，可以在一轮遍历完成后再处理。验证时核对读到的键值、写回后的原映射和不可修改条目的行为。见 [Map 条目视图案例](../workflows/examples/map-entry-view/README.md)。
+
 ### 用 ConcurrentHashMap 原子初始化同一个键
 
 同一个 `ConcurrentHashMap` 中，可用 `computeIfAbsent` 原子地计算并建立缺失键的映射。计算返回非空值时，随后读取同一个键的调用可以复用该值，直到映射被移除或替换。保持计算短小，避免阻塞式外部 I/O、递归调用或在计算中更新该映射表。

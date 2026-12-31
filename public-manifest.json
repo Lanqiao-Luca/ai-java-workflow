@@ -3202,6 +3202,16 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "workflows/examples/map-entry-view/MapEntryView.java",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/map-entry-view/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "workflows/examples/map-lookup-default/MapLookupDefault.java",
       "origin": "newly_written",
       "status": "reviewed_candidate"

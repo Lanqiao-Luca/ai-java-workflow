@@ -6,7 +6,27 @@
 
 **面向 Java / Spring Boot 业务开发的 AI 研发框架（Java AI Workflow，AI for Java / AI for Spring）。** 用 Agent、Skill 和可接续的工作流组织需求澄清、编码、测试、审查与交付。仓库提供工程方法、工具和可运行的 Spring Boot 案例，适合把 AI 辅助开发接入已有项目。
 
-**先跑一个案例：**[运行 Spring Boot 批量归档示例](examples/design-to-spring/README.md)（需 JDK 17+ 和 Maven 3）。案例记录中，正确实现通过全部 14 项测试，故意保留缺陷的对照版本触发 3 项预期失败，展示了如何验证非法条目不会造成部分写入。
+## 先选职责，再确定要审什么
+
+```mermaid
+flowchart LR
+    P["Standards<br/>判据"] --> S["Skill<br/>适配"]
+    T["Tools<br/>执行"] --> S
+    S --> A["Agent<br/>负责"] --> W["Workflow<br/>分阶段"] --> L["Loop<br/>有限重复"] --> G["Graph<br/>组织依赖"]
+    K["L1 通用研发 · L2 公司<br/>L3 领域 · L4 项目"] -.-> S
+```
+
+**Standards → Skill → Agent → Workflow → Loop → Graph** 是六层能力的组装顺序。Tools 与 Standards 平级。[Brain](brain/README.md) 自上而下按 Graph → Loop → Workflow → Agent 选适用入口。单次代码审查可以直接交给[代码审查者](agents/code-reviewer.md)。另一维决定知识范围，通用规则可单用，公司和领域按项目登记独立组合。
+
+**在仓库根试一次虚构书架审查**（实验，POSIX、Python 3.9+，离线）。
+
+```sh
+python3 tools/rule-selection/select.py --project shelf-service --task code-review --stack java-17,spring-boot,mybatis
+```
+
+预期选出 7 条，`SELECTED` 只生成清单。追加 `--verify` 可看到缺少目录证据（退出 3），追加 `--verify --with-catalog` 可核对 6 条行引用和 1 项公开样本观察（退出 0）。[查看完整命令、冲突反例和可信根](docs/rule-selection.md)。核对引用后，仍由审查者判断实现和测试是否充分。
+
+**Java 案例**　[运行 Spring Boot 批量归档示例](examples/design-to-spring/README.md)（需 JDK 17+ 和 Maven 3）。案例记录中，正确实现通过全部 14 项测试，故意保留缺陷的对照版本触发 3 项预期失败，展示了如何验证非法条目不会造成部分写入。
 
 ## 20 个 Agent 角色怎么用
 
@@ -28,22 +48,7 @@
 
 ## 框架架构
 
-### 六层能力怎样组装
-
-**Standards / Tools（平级）→ Skill → Agent → Workflow → Loop → Graph**
-
-Skill 组合 Standards 的方法和 Tools 的执行接口。图中的虚线表示 [Datas](datas/README.md) 为 Skill 按需提供项目资料登记，六层能力的组装关系保持不变。
-
-```mermaid
-flowchart LR
-    P[Standards] --> S[Skill]
-    T[Tools] --> S
-    D[Datas] -.->|按需提供资料登记| S
-    S --> A[Agent]
-    A --> W[Workflow]
-    W --> L[Loop]
-    L --> G[Graph]
-```
+**现行**的六层职责和 [Brain 总图](brain/README.md) 用于组织任务，具体运行取决于所选工具。**实验**的[四层知识与条款选择](docs/rule-selection.md)按登记和条件缩小审查输入。**规划**中的 Ontology 用来描述概念及其关系，例如图书、标识、目录记录之间的联系。当前没有本体推理、自动授权或跨会话缓存，也未测量上下文节省比例。
 
 ### Brain 怎样选择入口
 
@@ -264,6 +269,7 @@ flowchart LR
 | --- | --- |
 | [brain](brain/README.md) | 任务路由、能力地图与接续交接 |
 | [standards](standards/README.md) / [tools](tools/README.md) | 平级的规则方法与执行工具 |
+| [项目注册表](projects/registry.json) / [作用域示例](docs/rule-selection.md) | 绑定公司、领域、环境、技术栈及项目候选，选择适用条款 |
 | [datas](datas/README.md) | 项目资料登记、环境与有效期，见[绑定示例](docs/project-evidence.md) |
 | [skills](skills/README.md) | 组合规则和工具，适配任务输入输出 |
 | [agents](agents/README.md) / [workflows](workflows/README.md) | 角色职责与阶段交接 |

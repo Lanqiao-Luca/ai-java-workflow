@@ -14,6 +14,7 @@
 | 固定任务下能力评估 | [能力评估者](../agents/capability-evaluator.md) | 原始结果、缺陷漏检/误报、脚本还原和耗时；人工/模型/业务效益未测 |
 | 重要技术结论反证 | [反证 Workflow](../workflows/conclusion-challenge.md)、[结论复核者](../agents/conclusion-reviewer.md) | 矩阵/主动反证/敏感性；真实取证须绑定来源，结构通过不等于根因确认 |
 | 命题取证、采样与完整覆盖 | [取证 Workflow](../workflows/evidence-collection.md)、[证据采集者](../agents/evidence-collector.md) | 组织层或专项均可选，真实来源另需合法适配；给定页观察判定不等于执行查询 |
+| 按项目选择审查条款 | [代码审查者](../agents/code-reviewer.md) | [书架实验](../docs/rule-selection.md)核候选行和独立批准的本地资料，保留缺证与冲突 |
 | 单项需求、实现、诊断或审查 | [Agent 目录](../agents/README.md) | 对应职责经 Skill 组合规则与工具 |
 | 设计、专业复核或模块准备的专项阶段 | [方案作者](../agents/design-author.md)、[设计复核者](../agents/design-reviewer.md)、[模块规划者](../agents/module-planner.md) | 专项可选 Agent，多阶段可先选 Workflow；不凭结构有效宣称实施获权 |
 | 组织实例的运行协调和接续 | [任务协调者](../agents/task-coordinator.md) | 按已选组织入口维护实例与交接，不强制作为其他组织层的前置 |

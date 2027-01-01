@@ -3122,6 +3122,16 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "workflows/examples/completion-stage-composition/CompletionStageComposition.java",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/completion-stage-composition/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "workflows/examples/conclusion-challenge/README.md",
       "origin": "newly_written",
       "status": "reviewed_candidate"

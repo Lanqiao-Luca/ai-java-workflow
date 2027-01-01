@@ -1318,6 +1318,9 @@
     "workflows/examples/collection-snapshot/README.md": {
       "mode": "current"
     },
+    "workflows/examples/completion-stage-composition/README.md": {
+      "mode": "current"
+    },
     "workflows/examples/conclusion-challenge/README.md": {
       "mode": "current"
     },

@@ -28,6 +28,7 @@
 - [Map 查询区分缺键、空值和默认值](map-lookup-default/README.md)用 Java 核对缺键、显式空值和已有值在两种默认值策略下的结果。
 - [用 Map.entrySet 遍历并更新已有值](map-entry-view/README.md)用 Java 核对键值读取、写回原映射和只读条目的更新行为。
 - [用 ConcurrentHashMap 原子初始化同一个键](concurrent-map-init/README.md)用 Java 核对同键并发复用、空结果和失败后的重新初始化。
+- [用 thenCompose 串联依赖的异步结果](completion-stage-composition/README.md)用虚构书目核对组合阶段的完成时点和异常传播。
 - [批量并发的总超时与逐项结果](batch-deadline/README.md)用 Java 同时观察按条目返回的成功、失败和取消。
 - [阻塞等待的中断传播](thread-interruption/README.md)用 Java 验证直接传播中断，以及转换异常时保留中断标志和原始原因。
 - [固定时钟的到期边界](clock-boundary/README.md)用 Java 验证到期前、恰好到期、到期后和不同时区的日期。

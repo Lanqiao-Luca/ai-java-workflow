@@ -106,6 +106,12 @@ Java 在进入日志方法前就会求出普通实参。占位符可以延迟消
 
 计算返回 `null` 时方法返回 `null`，该键仍缺席。计算抛出运行时异常或错误时，原异常或错误传给调用方，该键仍缺席。两种情况下，后续调用都可以重新计算。原子性只覆盖这张映射表中的操作，外部副作用的去重须有自己的保障。验收时覆盖同键并发、空结果和失败后再次初始化。见 [同键初始化案例](../workflows/examples/concurrent-map-init/README.md)。
 
+### 用 thenCompose 串联依赖的异步结果
+
+后续函数直接返回一个值时，用 `thenApply` 映射前一阶段的结果。后续函数会返回 `CompletionStage<U>` 时，用 `thenCompose` 取得单层 `CompletionStage<U>`。组合结果等后续阶段完成。把同样的函数交给 `thenApply` 会得到 `CompletionStage<CompletionStage<U>>`，外层可在内层仍运行时先完成。
+
+前一阶段异常完成时，`thenCompose` 跳过后续函数。后续阶段异常完成时，组合结果也异常完成。用两个可手动完成的阶段验证前一阶段成功后仍须等待后续结果，并分别覆盖两处失败。见 [依赖异步阶段案例](../workflows/examples/completion-stage-composition/README.md)。
+
 ### 批量并发的总超时与逐项结果
 
 先确认任务独立、并发上限、单批大小和部分失败策略。使用明确所有权的执行器，为整批分配同一个等待预算。要用多次 `Future.get` 时，每次使用按单调时钟算出的剩余时间。小批独立任务可用带超时的 `invokeAll`，按输入顺序读取返回的 futures。

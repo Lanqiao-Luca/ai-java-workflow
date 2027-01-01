@@ -17,7 +17,8 @@ def u2(*values):
     return struct.pack('>' + 'H' * len(values), *values)
 
 
-def class_file(name, fields=(), methods=(), parent='java/lang/Object', throws=None, permits=None):
+def class_file(name, fields=(), methods=(), parent='java/lang/Object', throws=None, permits=None,
+               components=None):
     constants = []
 
     def string(value):
@@ -39,14 +40,19 @@ def class_file(name, fields=(), methods=(), parent='java/lang/Object', throws=No
             if exceptions and (member_name, descriptor) in exceptions:
                 names = exceptions[member_name, descriptor]
                 attributes.append(('Exceptions', u2(len(names), *map(class_ref, names))))
-            result.append(u2(flags, string(member_name), string(descriptor), len(attributes)))
+            if flags is not None:
+                result.append(u2(flags))
+            result.append(u2(string(member_name), string(descriptor), len(attributes)))
             for kind, data in attributes:
                 result.append(u2(string(kind)) + struct.pack('>I', len(data)) + data)
         return b''.join(result)
 
     descriptor = u2(0x0021, class_ref(name), class_ref(parent), 0)
     descriptor += members(fields, 0x0001) + members(methods, 0x0101, throws)
-    if permits is None:
+    if components is not None:
+        data = members(components, None)
+        descriptor += u2(1, string('Record')) + struct.pack('>I', len(data)) + data
+    elif permits is None:
         descriptor += u2(0)
     else:
         data = u2(len(permits), *map(class_ref, permits))
@@ -110,6 +116,57 @@ class JavaJarCompareTest(unittest.TestCase):
         self.assertEqual([item['descriptor'] for item in methods['removed']], ['()I'])
         self.assertEqual([item['descriptor'] for item in methods['added']], ['()J'])
         self.assertEqual(methods['changed'], [])
+
+    def test_record_component_order_changes_without_member_changes(self):
+        name = 'example/Cell'
+        labels = ('labels', 'Ljava/util/List;', 'Ljava/util/List<Ljava/lang/String;>;')
+        fields = [('row', 'I', None), ('column', 'I', None), labels]
+        swapped = [fields[1], fields[0], labels]
+        before = class_file(name, fields=fields, parent='java/lang/Record', components=fields)
+        after = class_file(name, fields=swapped, parent='java/lang/Record', components=swapped)
+        result = self.compare(self.jar('before.jar', [(f'{name}.class', before)]),
+                              self.jar('after.jar', [(f'BOOT-INF/classes/{name}.class', after)]))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        changes = json.loads(result.stdout)['changed_classes']
+        self.assertIn('example.Cell', changes)
+        change = changes['example.Cell']
+        row = dict(name='row', descriptor='I', signature=None)
+        column = dict(name='column', descriptor='I', signature=None)
+        generic = dict(name='labels', descriptor=labels[1], signature=labels[2])
+        self.assertEqual(change['declaration']['before']['record_components'], [row, column, generic])
+        self.assertEqual(change['declaration']['after']['record_components'], [column, row, generic])
+        for members in ('fields', 'methods'):
+            self.assertEqual(change[members], {'added': [], 'removed': [], 'changed': []})
+
+    def test_empty_record_differs_from_absent_attribute(self):
+        name = 'example/Blank'
+        entry = f'{name}.class'
+        plain = self.jar('plain.jar', [(entry, class_file(name))])
+        empty = self.jar('empty.jar', [(entry, class_file(name, components=[]))])
+        result = self.compare(plain, empty)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        changes = json.loads(result.stdout)['changed_classes']
+        self.assertIn('example.Blank', changes)
+        declaration = changes['example.Blank']['declaration']
+        self.assertNotIn('record_components', declaration['before'])
+        self.assertEqual(declaration['after']['record_components'], [])
+
+    def test_invalid_record_attribute_is_rejected(self):
+        name = 'example/Blank'
+        entry = f'{name}.class'
+        data = class_file(name, components=[])
+        good = self.jar('good.jar', [(entry, data)])
+        prefix, attribute = data[:-10], data[-8:]
+        for reason, invalid in (
+            ('invalid Record attribute length', data[:-6] + struct.pack('>I', 4) + u2(0, 0)),
+            ('invalid Record attribute', prefix + u2(2) + attribute * 2),
+            ('truncated class file', data[:-2] + u2(1)),
+        ):
+            with self.subTest(reason=reason):
+                result = self.compare(good, self.jar('bad.jar', [(entry, invalid)]))
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(reason, result.stderr)
+                self.assertEqual(result.stdout, '')
 
     def test_permitted_subclasses_change_without_member_changes(self):
         name = 'example/Shape'

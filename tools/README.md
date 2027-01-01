@@ -81,6 +81,8 @@ python3 -B tools/java_jar_compare.py --before-jar before.jar --after-jar after.j
 
 字段和方法按名称及 JVM descriptor 匹配，descriptor 变化表现为移除旧成员和新增成员。泛型 `Signature` 属性和 JVM 标志分别报告。
 
+比较 Java 记录类时，`declaration.before` 和 `declaration.after` 中的 `record_components` 按声明顺序列出组件的名称、descriptor 和泛型签名。例如，`record Cell(int row, int column)` 调换两个组件后，构造器的 descriptor 仍为 `(II)V`，可通过组件顺序看出变化。零组件的记录类显示 `[]`，没有 `Record` 属性时省略此字段。
+
 密封类或接口允许的直接子类型发生变化时，可在 `changed_classes` 中对照该类型的 `declaration.before` 和 `declaration.after`。`permitted_subclasses` 按 `PermittedSubclasses` 属性中的顺序列出全限定名。属性存在但列表为空时显示 `[]`，没有该属性时省略此字段。
 
 方法的 `Exceptions` 属性非空时，`exceptions` 按声明顺序列出异常类的全限定名。例如，`read()` 新增 `throws IOException` 时，即使 descriptor 不变，`methods.changed` 也会记录这项变化，`after.exceptions` 为 `["java.io.IOException"]`。工具只比较声明，调用方能否重新编译需要另行验证。

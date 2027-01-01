@@ -1390,6 +1390,9 @@
     "workflows/examples/sql-query-patterns/README.md": {
       "mode": "current"
     },
+    "workflows/examples/stream-list-mutability/README.md": {
+      "mode": "current"
+    },
     "workflows/examples/sublist-range/README.md": {
       "mode": "current"
     },

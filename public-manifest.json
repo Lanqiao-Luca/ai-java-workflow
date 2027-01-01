@@ -3387,6 +3387,16 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "workflows/examples/stream-list-mutability/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/stream-list-mutability/StreamListMutability.java",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "workflows/examples/sublist-range/README.md",
       "origin": "newly_written",
       "status": "reviewed_candidate"

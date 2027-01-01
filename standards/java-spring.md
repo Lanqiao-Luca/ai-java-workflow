@@ -42,6 +42,14 @@ atom_domain: Java/Spring 实现检查
 
 `int[]` 等基本类型数组传给 `Arrays.asList` 时，数组整体成为列表的一个元素。若需要逐项装箱，可用 `Arrays.stream(intArray).boxed().collect(Collectors.toList())`。若调用者还需要增删，使用 `Collectors.toCollection(ArrayList::new)` 明确列表类型。见[数组转列表案例](../workflows/examples/array-list-view/README.md)。
 
+### 按 Java 版本与可修改契约选择 Stream 列表写法
+
+先核工程的目标 Java 版本和调用方是否需要修改结果。Java 16 起，`Stream.toList()` 返回不可修改的列表。流有明确的遍历顺序时，收集结果保留该顺序，向返回列表追加或替换元素会抛出 `UnsupportedOperationException`。
+
+Java 8 起可用 `collect(Collectors.toList())` 收集结果，接口对返回列表的可修改性没有保证。调用方需要追加、删除或替换元素时，用 `collect(Collectors.toCollection(ArrayList::new))` 明确创建可修改的列表。面向 Java 8 或 11 的不可修改快照沿用本页集合快照的方法。
+
+更换收集写法时，用同一组有序输入核对结果顺序，再验证调用方实际用到的修改操作。见[流收集列表案例](../workflows/examples/stream-list-mutability/README.md)。
+
 ### 字符串空白判断
 
 先按接口契约约定怎样处理 `null`、空串和仅含空白的字符串。必填字段若拒绝这三类输入，在调用实例方法前先判空引用。Java 11 起，`String.isBlank()` 按 `Character.isWhitespace` 判断空串和仅含 Java 空白的字符串，返回布尔值并保留原值。

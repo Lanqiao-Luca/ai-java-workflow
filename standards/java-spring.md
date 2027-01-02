@@ -30,6 +30,12 @@ atom_domain: Java/Spring 实现检查
 
 两种复制都保留对元素的引用。元素可变且快照要冻结其内容时，逐个转换成不可变值或按契约深拷贝。验证时分别修改原列表、尝试修改返回值，以及在适用时修改原有元素。核已有调用者依赖的顺序、空值和可变性约定。见[集合快照案例](../workflows/examples/collection-snapshot/README.md)。
 
+### 在输入和输出边界复制字节数组
+
+对象需要保留创建时收到的字节时，把输入复制到 `private final byte[]` 字段。Java 的 `final` 固定字段的引用，数组元素仍可修改。构造器和读取方法都用 `Arrays.copyOf(bytes, bytes.length)`，按原长度复制字节并保留顺序。输入副本隔离调用方传入的数组，读取副本允许调用方修改拿到的结果。
+
+按接口契约处理 `null` 和空数组。验证时先核对返回的长度和顺序，再分别修改原输入和一次读取结果。每次改动后重新读取，确认仍能得到相同的初始字节。见[字节数组快照案例](../workflows/examples/byte-array-snapshot/README.md)。
+
 ### 用区间视图修改列表或复制区间
 
 先确认调用方需要修改原列表还是独立保留一段数据。对 `ArrayList`，`subList(from, to)` 取包含 `from`、排除 `to` 的区间，返回与原列表共享数据的视图。通过视图调用 `set` 会修改原列表对应位置，原列表对这些位置的 `set` 也会反映到视图。调用 `source.subList(from, to).clear()` 会从原列表删除该区间。

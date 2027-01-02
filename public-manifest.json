@@ -3042,6 +3042,16 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "workflows/examples/byte-array-snapshot/ByteArraySnapshot.java",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/byte-array-snapshot/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "workflows/examples/capability-benchmark/README.md",
       "origin": "newly_written",
       "status": "reviewed_candidate"

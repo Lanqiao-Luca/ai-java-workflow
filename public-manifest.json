@@ -3357,6 +3357,16 @@
       "status": "reviewed_candidate"
     },
     {
+      "path": "workflows/examples/map-merge-counts/MapMergeCounts.java",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
+      "path": "workflows/examples/map-merge-counts/README.md",
+      "origin": "newly_written",
+      "status": "reviewed_candidate"
+    },
+    {
       "path": "workflows/examples/optional-mapping/OptionalMapping.java",
       "origin": "newly_written",
       "status": "reviewed_candidate"

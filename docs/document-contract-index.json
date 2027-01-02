@@ -1381,6 +1381,9 @@
     "workflows/examples/map-lookup-default/README.md": {
       "mode": "current"
     },
+    "workflows/examples/map-merge-counts/README.md": {
+      "mode": "current"
+    },
     "workflows/examples/optional-mapping/README.md": {
       "mode": "current"
     },

@@ -27,6 +27,7 @@
 - [异常传播与日志责任](exception-boundary/README.md)用 Java 验证缺席与失败的区别、原始异常链和单次诊断事件。
 - [按日志级别延迟计算消息](lazy-logging/README.md)用 Java 验证传参、禁用级别下的 `Supplier` 和开启级别后的记录。
 - [Map 查询区分缺键、空值和默认值](map-lookup-default/README.md)用 Java 核对缺键、显式空值和已有值在两种默认值策略下的结果。
+- [用 Map.merge 累计计数](map-merge-counts/README.md)用 Java 核对首次登记、累加、空值初始化和删除。
 - [用 Map.entrySet 遍历并更新已有值](map-entry-view/README.md)用 Java 核对键值读取、写回原映射和只读条目的更新行为。
 - [用 ConcurrentHashMap 原子初始化同一个键](concurrent-map-init/README.md)用 Java 核对同键并发复用、空结果和失败后的重新初始化。
 - [用 thenCompose 串联依赖的异步结果](completion-stage-composition/README.md)用虚构书目核对组合阶段的完成时点和异常传播。

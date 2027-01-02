@@ -100,6 +100,12 @@ Java 在进入日志方法前就会求出普通实参。占位符可以延迟消
 
 用缺键、显式空值和已有值分别核两种默认值策略。见 [Map 查询与默认值案例](../workflows/examples/map-lookup-default/README.md)。接口定义见 Java SE 8 的 `java.util.Map` API。
 
+### 用 Map.merge 累计同键的计数
+
+按键汇总同类型数据时，可用 `counts.merge(key, increment, Integer::sum)`。缺键或该键映射到 `null` 时，直接存入传入的非空值。已有非空值时，合并函数依次接收旧值和传入值。若显式空值在当前业务中有单独含义，先处理该状态，再决定是否合并。
+
+合并函数返回 `null` 会删除该键。业务需要保留零计数时，返回数值 `0`。测试先登记、再累计、空值初始化和删除四种行为。并发写入时按实际映射实现核对原子性。见 [Map 计数案例](../workflows/examples/map-merge-counts/README.md)。接口定义见 Java SE 8 的 `java.util.Map.merge`。
+
 ### 用 Map.entrySet 遍历并更新已有值
 
 一次遍历要同时使用键和值时，通过 `map.entrySet()` 取得条目，再调用 `getKey()` 和 `getValue()`。条目集合是原映射的视图。遍历顺序取决于具体映射的契约，例如按插入顺序构造的 `LinkedHashMap`。

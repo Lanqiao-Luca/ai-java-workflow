@@ -82,6 +82,7 @@ class ClassReader:
         signature = None
         classes = None
         components = None
+        parameters = None
         for _ in range(self.integer()):
             name = self.text(self.integer())
             size = self.integer(4)
@@ -89,6 +90,16 @@ class ClassReader:
                 if size != 2 or signature is not None:
                     raise ValueError('invalid Signature attribute')
                 signature = self.text(self.integer())
+            elif owner == 'method' and name == 'MethodParameters':
+                if size < 1 or parameters is not None:
+                    raise ValueError('invalid MethodParameters attribute')
+                count = self.integer(1)
+                if size != 1 + 4 * count:
+                    raise ValueError('invalid MethodParameters attribute length')
+                parameters = []
+                for _ in range(count):
+                    index = self.integer()
+                    parameters.append({'name': self.text(index) if index else None, 'flags': self.integer()})
             elif owner == 'class' and name == 'Record':
                 if size < 2 or components is not None:
                     raise ValueError('invalid Record attribute')
@@ -103,6 +114,8 @@ class ClassReader:
             else:
                 self.take(size)
         result = {'signature': signature}
+        if parameters is not None:
+            result['parameters'] = parameters
         if components is not None:
             result['record_components'] = components
         if class_list_attribute == 'Exceptions' and classes:

@@ -81,6 +81,8 @@ python3 -B tools/java_jar_compare.py --before-jar before.jar --after-jar after.j
 
 字段和方法按名称及 JVM descriptor 匹配，descriptor 变化表现为移除旧成员和新增成员。泛型 `Signature` 属性和 JVM 标志分别报告。
 
+方法带有 `MethodParameters` 属性时，`parameters` 按声明顺序列出参数名 `name` 和访问标志 `flags`。例如，`read(int row)` 改为 `read(int line)`，两侧都保留参数名时，可在 `methods.changed` 中对照 `before.parameters` 和 `after.parameters`。未命名的参数显示 `"name": null`，空表显示 `[]`，缺少该属性时省略 `parameters`。两侧都缺少该属性时，工具无法判断参数是否改名。
+
 比较 Java 记录类时，`declaration.before` 和 `declaration.after` 中的 `record_components` 按声明顺序列出组件的名称、descriptor 和泛型签名。例如，`record Cell(int row, int column)` 调换两个组件后，构造器的 descriptor 仍为 `(II)V`，可通过组件顺序看出变化。零组件的记录类显示 `[]`，没有 `Record` 属性时省略此字段。
 
 密封类或接口允许的直接子类型发生变化时，可在 `changed_classes` 中对照该类型的 `declaration.before` 和 `declaration.after`。`permitted_subclasses` 按 `PermittedSubclasses` 属性中的顺序列出全限定名。属性存在但列表为空时显示 `[]`，没有该属性时省略此字段。

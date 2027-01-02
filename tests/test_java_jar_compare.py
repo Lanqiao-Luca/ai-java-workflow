@@ -18,7 +18,7 @@ def u2(*values):
 
 
 def class_file(name, fields=(), methods=(), parent='java/lang/Object', throws=None, permits=None,
-               components=None):
+               components=None, parameters=None):
     constants = []
 
     def string(value):
@@ -31,7 +31,7 @@ def class_file(name, fields=(), methods=(), parent='java/lang/Object', throws=No
         constants.append(b'\x07' + u2(name_index))
         return len(constants)
 
-    def members(items, flags, exceptions=None):
+    def members(items, flags, exceptions=None, parameter_tables=None):
         result = [u2(len(items))]
         for member_name, descriptor, signature in items:
             attributes = []
@@ -40,6 +40,11 @@ def class_file(name, fields=(), methods=(), parent='java/lang/Object', throws=No
             if exceptions and (member_name, descriptor) in exceptions:
                 names = exceptions[member_name, descriptor]
                 attributes.append(('Exceptions', u2(len(names), *map(class_ref, names))))
+            if parameter_tables and (member_name, descriptor) in parameter_tables:
+                table = parameter_tables[member_name, descriptor]
+                entries = b''.join(u2(string(label) if label is not None else 0, access)
+                                   for label, access in table)
+                attributes.append(('MethodParameters', bytes([len(table)]) + entries))
             if flags is not None:
                 result.append(u2(flags))
             result.append(u2(string(member_name), string(descriptor), len(attributes)))
@@ -48,7 +53,7 @@ def class_file(name, fields=(), methods=(), parent='java/lang/Object', throws=No
         return b''.join(result)
 
     descriptor = u2(0x0021, class_ref(name), class_ref(parent), 0)
-    descriptor += members(fields, 0x0001) + members(methods, 0x0101, throws)
+    descriptor += members(fields, 0x0001) + members(methods, 0x0101, throws, parameters)
     if components is not None:
         data = members(components, None)
         descriptor += u2(1, string('Record')) + struct.pack('>I', len(data)) + data
@@ -213,6 +218,78 @@ class JavaJarCompareTest(unittest.TestCase):
                 result = self.compare(good, self.jar('bad.jar', [(entry, invalid)]))
                 self.assertEqual(result.returncode, 2)
                 self.assertIn(reason, result.stderr)
+                self.assertEqual(result.stdout, '')
+
+    def test_parameter_metadata_changes_only_the_matching_overload(self):
+        name = 'example/Grid'
+        key = ('read', '(II)I')
+        methods = [(*key, None), ('read', '(I)I', None)]
+
+        def grid(table):
+            return class_file(name, methods=methods, throws={key: ['java/io/IOException']},
+                              parameters={key: table})
+
+        original = [('row', 0), (None, 0x1000)]
+        before = self.jar('before.jar', [(f'{name}.class', grid(original))])
+        for table in ([('line', 0), (None, 0x1000)], [('row', 0x0010), (None, 0x1000)]):
+            with self.subTest(table=table):
+                after = self.jar('after.jar', [(f'BOOT-INF/classes/{name}.class', grid(table))])
+                result = self.compare(before, after)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                classes = json.loads(result.stdout)['changed_classes']
+                self.assertIn('example.Grid', classes)
+                changes = classes['example.Grid']['methods']
+                self.assertEqual(changes['added'], [])
+                self.assertEqual(changes['removed'], [])
+                change, = changes['changed']
+                for side, values in (('before', original), ('after', table)):
+                    self.assertEqual(change[side]['descriptor'], key[1])
+                    self.assertEqual(change[side]['exceptions'], ['java.io.IOException'])
+                    self.assertEqual(change[side]['parameters'],
+                                     [dict(name=label, flags=flags) for label, flags in values])
+
+    def test_parameter_table_presence_and_constant_pool_indices(self):
+        name = 'example/Grid'
+        key = ('read', '(I)I')
+        methods = [(*key, None), ('size', '()I', None)]
+        entry = f'{name}.class'
+        tables = {key: [('row', 0)], ('size', '()I'): []}
+        plain = self.jar('plain.jar', [(entry, class_file(name, methods=methods))])
+        named = self.jar('named.jar', [(entry, class_file(name, methods=methods, parameters=tables))])
+        result = self.compare(named, plain)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        classes = json.loads(result.stdout)['changed_classes']
+        self.assertIn('example.Grid', classes)
+        changes = classes['example.Grid']['methods']['changed']
+        self.assertEqual({item['before']['name']: item['before']['parameters'] for item in changes},
+                         {'read': [dict(name='row', flags=0)], 'size': []})
+        for item in changes:
+            self.assertNotIn('parameters', item['after'])
+        reordered = class_file(name, methods=methods[::-1], parameters=tables)
+        result = self.compare(named, self.jar('reordered.jar', [(entry, reordered)]))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)['changed_classes'], {})
+
+    def test_invalid_method_parameters_attribute_is_rejected(self):
+        name = 'example/Grid'
+        key = ('size', '()I')
+        entry = f'{name}.class'
+        data = class_file(name, methods=[(*key, None)], parameters={key: []})
+        good = self.jar('good.jar', [(entry, data)])
+        # Replace the final method's empty parameter table and retain the class attribute count.
+        prefix, name_index = data[:-11], data[-9:-7]
+        for reason, payloads in (
+            ('invalid MethodParameters attribute length', [b'\x01']),
+            ('invalid class file string reference', [b'\x01' + u2(65535, 0)]),
+            ('invalid MethodParameters attribute', [b'\x00', b'\x00']),
+            ('invalid MethodParameters attribute', [b'']),
+        ):
+            with self.subTest(payloads=payloads):
+                attributes = b''.join(name_index + struct.pack('>I', len(p)) + p for p in payloads)
+                invalid = prefix + u2(len(payloads)) + attributes + u2(0)
+                result = self.compare(good, self.jar('bad.jar', [(entry, invalid)]))
+                self.assertEqual(result.returncode, 2)
+                self.assertIn('after JAR: ' + reason, result.stderr)
                 self.assertEqual(result.stdout, '')
 
     def test_declared_exceptions_change_only_the_matching_overload(self):
